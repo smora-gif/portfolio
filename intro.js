@@ -290,6 +290,8 @@
         if (!root) build();
         open = true;
         root.classList.remove("leaving", "gone");
+        transTimers.forEach(clearTimeout);
+        if (trans) trans.className = "iv-trans";
         document.body.classList.add("intro-open");
         scroller.scrollTop = 0;
         lastIdx = -1;
@@ -298,16 +300,68 @@
         schedule();
     }
 
+    /* ---------- Transition de sortie : le vinyle « remplit » l'écran puis dévoile l'app ---------- */
+    let trans = null, transTimers = [];
+
+    function buildTransition() {
+        trans = document.createElement("div");
+        trans.className = "iv-trans";
+        trans.setAttribute("aria-hidden", "true");
+        trans.innerHTML =
+            '<div class="iv-trans-inner">' +
+                '<div class="iv-trans-disc"><img src="' + ALBUM.cover + '" alt=""><i></i></div>' +
+                '<p class="iv-trans-kicker"><span class="eq"><i></i><i></i><i></i><i></i></span>Lecture en cours</p>' +
+                '<strong class="iv-trans-title">' + ALBUM.title + "</strong>" +
+                '<span class="iv-trans-sub">' + ARTIST.name + " · " + ALBUM.year + "</span>" +
+            "</div>";
+        document.body.appendChild(trans);
+    }
+
     function enter(play) {
         if (!open) return;
         open = false;
-        root.classList.add("leaving");
-        document.body.classList.remove("intro-open");
-        setTimeout(function () { root.classList.add("gone"); root.classList.remove("ready"); }, 800);
-        if (play) {
-            go("album");
-            if (!state.playing) playCtx("album");
+
+        const finish = function () {
+            root.classList.add("gone");
+            root.classList.remove("ready", "leaving");
+            document.body.classList.remove("intro-open");
+            if (play) {
+                go("album");
+                if (!state.playing) playCtx("album");
+            }
+        };
+
+        if (reduceMotion) {
+            root.classList.add("leaving");
+            setTimeout(finish, 600);
+            return;
         }
+
+        if (!trans) buildTransition();
+        transTimers.forEach(clearTimeout);
+        transTimers = [];
+
+        // Le cercle part du centre du vinyle, dans la couleur de la scène courante
+        const r = vinyl.getBoundingClientRect();
+        trans.style.setProperty("--tx", Math.round(r.left + r.width / 2) + "px");
+        trans.style.setProperty("--ty", Math.round(r.top + r.height / 2) + "px");
+        trans.style.setProperty("--tc", getComputedStyle(root).getPropertyValue("--sc").trim() || ALBUM.color);
+        trans.className = "iv-trans";
+        void trans.offsetWidth;
+        trans.classList.add("on");
+        root.classList.add("leaving");
+
+        transTimers.push(setTimeout(function () {
+            finish();
+            document.body.classList.remove("app-reveal");
+            void document.body.offsetWidth;
+            document.body.classList.add("app-reveal");
+        }, 950));
+        transTimers.push(setTimeout(function () { trans.classList.add("out"); }, 1250));
+        transTimers.push(setTimeout(function () {
+            trans.className = "iv-trans";
+            document.body.classList.remove("app-reveal");
+        }, 2300));
     }
 
     // Relancer l'intro depuis l'app (bibliothèque, pied de page…)

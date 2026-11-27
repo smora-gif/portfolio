@@ -774,6 +774,11 @@ function fillNowPlaying(t) {
     fillLyricsPreview(t);
     $("#np-scroll").scrollTop = 0;
     renderNext();
+
+    // Rejoue l'animation d'entrée du panneau (voir fx.css)
+    npPanel.classList.remove("np-swap");
+    void npPanel.offsetWidth;
+    npPanel.classList.add("np-swap");
 }
 
 function nextId(auto) {
@@ -1095,16 +1100,24 @@ function closeLightbox() {
 
 /* ---------------------------------------------------------------------
    15. MUSIQUE GÉNÉRATIVE (Web Audio — aucun fichier audio)
-   Chaque section a sa propre grille d'accords et son tempo, façon lo-fi.
+   Chaque section a son propre genre (lo-fi, house, synthwave, trap, techno,
+   ambient, funk) : tempo, accords, rythmique et instruments différents.
 --------------------------------------------------------------------- */
 const SONGS = {
-    1: { bpm: 84, chords: [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65]] },
-    2: { bpm: 90, chords: [[62, 65, 69, 72], [55, 59, 62, 65], [60, 64, 67, 71], [57, 60, 64, 67]] },
-    3: { bpm: 94, chords: [[57, 60, 64, 67], [53, 57, 60, 64], [60, 64, 67, 72], [55, 59, 62, 67]] },
-    4: { bpm: 98, chords: [[52, 55, 59, 62], [60, 64, 67, 71], [55, 59, 62, 67], [62, 66, 69, 72]] },
-    5: { bpm: 86, chords: [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]] },
-    6: { bpm: 78, chords: [[51, 55, 58, 62], [48, 51, 55, 58], [56, 60, 63, 67], [58, 62, 65, 68]] },
-    7: { bpm: 92, chords: [[55, 59, 62, 66], [52, 55, 59, 62], [60, 64, 67, 71], [62, 66, 69, 72]] }
+    // PARCOURS — lo-fi chill, swing, accords jazzy
+    1: { genre: "Lo-fi", style: "lofi", bpm: 82, chords: [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65]] },
+    // ENTREPRISE — deep house, kick 4/4, stabs d'accords
+    2: { genre: "Deep house", style: "house", bpm: 122, chords: [[57, 60, 64, 67], [53, 57, 60, 64], [50, 53, 57, 60], [52, 55, 59, 62]] },
+    // COMPÉTENCES — synthwave, arpèges et basse en octaves
+    3: { genre: "Synthwave", style: "synthwave", bpm: 100, chords: [[57, 60, 64], [53, 57, 60], [60, 64, 67], [55, 59, 62]] },
+    // PROJETS — trap, 808 qui glisse, charleys en rafales
+    4: { genre: "Trap", style: "trap", bpm: 140, chords: [[48, 51, 55], [44, 48, 51], [41, 44, 48], [43, 47, 50]] },
+    // VEILLE TECHNO — techno acid, ligne 303
+    5: { genre: "Techno acid", style: "techno", bpm: 128, chords: [[40, 52, 55, 59], [40, 52, 55, 59], [41, 53, 56, 60], [40, 52, 55, 59]] },
+    // TABLEAU DE SYNTHÈSE — ambient, piano et nappes
+    6: { genre: "Ambient piano", style: "ambient", bpm: 68, chords: [[51, 55, 58, 62], [48, 51, 55, 58], [56, 60, 63, 67], [58, 62, 65, 68]] },
+    // CV — funk / disco, basse slap et guitare rythmique
+    7: { genre: "Funk", style: "funk", bpm: 112, chords: [[52, 56, 59, 62], [57, 61, 64, 67], [52, 56, 59, 62], [59, 63, 66, 69]] }
 };
 
 const Sound = {
@@ -1133,7 +1146,7 @@ const Sound = {
         this.bus = c.createGain();
         const tone = c.createBiquadFilter();
         tone.type = "lowpass";
-        tone.frequency.value = 5200;
+        tone.frequency.value = 9000;
         const comp = c.createDynamicsCompressor();
         comp.threshold.value = -18;
         comp.ratio.value = 3;
@@ -1147,6 +1160,10 @@ const Sound = {
         this.noise = c.createBuffer(1, c.sampleRate, c.sampleRate);
         const nd = this.noise.getChannelData(0);
         for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+
+        // Saturation douce (808, basse acid)
+        this.drive = new Float32Array(1024);
+        for (let i = 0; i < 1024; i++) { const x = i / 512 - 1; this.drive[i] = Math.tanh(x * 2.5); }
         return true;
     },
 
@@ -1169,16 +1186,16 @@ const Sound = {
         const out = c.createGain();
         out.connect(this.bus);
 
-        const delay = c.createDelay(1);
-        delay.delayTime.value = 0.33;
+        const delay = c.createDelay(2);
+        delay.delayTime.value = (60 / this.song.bpm) * 0.75; // croche pointée, calée sur le tempo
         const fb = c.createGain(); fb.gain.value = 0.3;
-        const dlp = c.createBiquadFilter(); dlp.type = "lowpass"; dlp.frequency.value = 1800;
+        const dlp = c.createBiquadFilter(); dlp.type = "lowpass"; dlp.frequency.value = 2200;
         const delaySend = c.createGain(); delaySend.gain.value = 0.3;
         delaySend.connect(delay); delay.connect(dlp); dlp.connect(fb); fb.connect(delay); dlp.connect(out);
 
         const rev = c.createConvolver();
         rev.buffer = this.irBuffer;
-        const revSend = c.createGain(); revSend.gain.value = 0.5;
+        const revSend = c.createGain(); revSend.gain.value = this.song.style === "ambient" ? 0.9 : 0.45;
         revSend.connect(rev); rev.connect(out);
 
         return { out: out, delaySend: delaySend, revSend: revSend, nodes: [delaySend, delay, dlp, fb, revSend, rev] };
@@ -1244,18 +1261,102 @@ const Sound = {
     playStep(step, t, s16) {
         const s = step % 16, bar = Math.floor(step / 16);
         const ch = this.song.chords[bar % this.song.chords.length];
-        const swing = s % 4 === 2 ? s16 * 0.2 : 0;
-        if (s === 0) this.pad(ch, t, s16 * 16);
-        if (s === 0 || s === 10) this.kick(t);
-        if (s === 4 || s === 12) this.snare(t);
-        if (s % 2 === 0) this.hat(t + swing, s % 4 === 0 ? 0.02 : 0.04);
-        if (s === 0 || s === 6 || s === 10) this.bass(ch[0] - 12, t, s16 * (s === 6 ? 3 : 5));
-        if (s % 2 === 0 && (bar % 2 === 1 || s < 12)) {
-            const pat = [0, 2, 1, 3, 2, 1, 3, 2];
-            this.pluck(ch[pat[(s / 2) % 8]] + 12, t + swing);
+        const style = this.STYLES[this.song.style] || this.STYLES.lofi;
+        style.call(this, s, bar, ch, t, s16);
+    },
+
+    /* ---------- Un « arrangement » par genre (pas de 16 doubles-croches, 4 mesures) ---------- */
+    STYLES: {
+        lofi(s, bar, ch, t, s16) {
+            const swing = s % 4 === 2 ? s16 * 0.2 : 0;
+            if (s === 0) this.pad(ch, t, s16 * 16, 0.022);
+            if (s === 0 || s === 10) this.kick(t, 0.5);
+            if (s === 4 || s === 12) this.snare(t, 0.14);
+            if (s % 2 === 0) this.hat(t + swing, s % 4 === 0 ? 0.02 : 0.04);
+            if (s === 0 || s === 6 || s === 10) this.bass(ch[0] - 12, t, s16 * (s === 6 ? 3 : 5));
+            if (s % 2 === 0 && (bar % 2 === 1 || s < 12)) {
+                const pat = [0, 2, 1, 3, 2, 1, 3, 2];
+                this.keys(ch[pat[(s / 2) % 8]] + 12, t + swing, 0.6, 0.07);
+            }
+        },
+
+        house(s, bar, ch, t, s16) {
+            if (s % 4 === 0) this.kick(t, 0.62);
+            if (s === 4 || s === 12) this.clap(t, 0.16);
+            if (s % 4 === 2) this.openHat(t, 0.045);
+            else if (s % 2 === 1) this.hat(t, 0.018);
+            if (s === 0) this.pad(ch, t, s16 * 16, 0.01);
+            if (s === 3 || s === 6 || s === 11 || (bar % 2 === 1 && s === 14)) this.stab(ch, t, s16 * 1.4);
+            if (s % 4 === 2) this.bass(ch[0] - 12, t, s16 * 1.5, 0.3);
+            if (s === 15 && bar % 2 === 1) this.bass(ch[0] - 5, t, s16 * 0.8, 0.22);
+        },
+
+        synthwave(s, bar, ch, t, s16) {
+            if (s === 0 || s === 8 || (bar % 2 === 1 && s === 11)) this.kick(t, 0.6);
+            if (s === 4 || s === 12) this.snare(t, 0.24, 0.32);
+            if (s % 2 === 0) this.hat(t, 0.022);
+            if (s === 0) this.pad(ch, t, s16 * 16, 0.02);
+            if (s % 2 === 0) this.sawBass(ch[0] - 12 + (s % 4 === 2 ? 12 : 0), t, s16 * 1.7);
+            const order = [0, 1, 2, 1];
+            this.arp(ch[order[s % 4]] + 12 + (s >= 8 ? 12 : 0), t, s16 * 0.9);
+        },
+
+        trap(s, bar, ch, t, s16) {
+            // Demi-temps : caisse claire sur le 3e temps, kick syncopé
+            if (s === 0 || s === 10 || (bar % 2 === 1 && s === 7)) this.kick(t, 0.5);
+            if (s === 8) { this.clap(t, 0.2); this.snare(t, 0.12); }
+            if (bar % 2 === 1 && s >= 12) {
+                for (let k = 0; k < 3; k++) this.hat(t + (k * s16) / 3, 0.025 + k * 0.006); // rafale en triolets
+            } else if (s % 2 === 0) {
+                this.hat(t, 0.03);
+            } else if (bar === 2 && s % 4 === 3) {
+                this.hat(t, 0.02); this.hat(t + s16 / 2, 0.02);
+            }
+            if (s === 0) this.b808(ch[0] - 12, t, s16 * 9, null);
+            if (s === 10) this.b808(ch[0] - 12, t, s16 * 6, ch[0] - 12 + (bar % 2 ? 3 : -2));
+            const mel = [[0, 24], [3, 26], [6, 24], [10, 27]];
+            mel.forEach((n) => { if (s === n[0]) this.bell(ch[n[0] === 10 ? 2 : n[0] === 3 ? 1 : 0] + n[1] - 12, t); });
+        },
+
+        techno(s, bar, ch, t, s16) {
+            if (s % 4 === 0) this.kick(t, 0.6);
+            if (s === 4 || s === 12) this.clap(t, 0.13);
+            if (s % 4 === 2) this.openHat(t, 0.05);
+            else this.hat(t, s % 2 ? 0.02 : 0.012);
+            // Ligne acid 303 : notes, accents et filtre qui s'ouvre au fil des 4 mesures
+            const notes = [0, 0, 12, 0, 3, 0, 15, 0, 0, 7, 0, 12, 1, 0, 10, 0];
+            const acc = [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0];
+            const slide = [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0];
+            const sweep = 300 + ((bar * 16 + s) / 64) * 1600;
+            this.acid(ch[0] + notes[s], t, s16 * (slide[s] ? 1.1 : 0.7), sweep, acc[s]);
+            if (s === 0 && bar % 2 === 0) this.pad(ch.slice(1), t, s16 * 32, 0.007);
+        },
+
+        ambient(s, bar, ch, t, s16) {
+            if (s === 0) this.pad(ch, t, s16 * 16, 0.026);
+            const seq = [[0, 2, 12], [3, 1, 24], [6, 3, 12], [9, 2, 24], [12, 0, 24]];
+            seq.forEach((n) => {
+                if (s === n[0] && (bar % 2 === 0 || n[0] !== 9)) this.piano(ch[n[1]] + n[2], t, 2.4);
+            });
+            if (s === 14 && bar % 2 === 1) this.bell(ch[3] + 24, t, 0.03);
+            if (s === 0 && bar % 2 === 0) this.bass(ch[0] - 12, t, s16 * 30, 0.14);
+        },
+
+        funk(s, bar, ch, t, s16) {
+            if (s === 0 || s === 7 || s === 10) this.kick(t, 0.58);
+            if (s === 4 || s === 12) { this.clap(t, 0.12); this.snare(t, 0.1); }
+            if (s === 14) this.openHat(t, 0.05);
+            else this.hat(t, s % 2 ? 0.014 : 0.026);
+            // Basse slap : fondamentale, octave, septième, quinte
+            const line = { 0: 0, 3: 12, 6: 10, 8: 0, 10: 7, 11: 12, 14: 10 };
+            if (line[s] !== undefined) this.slap(ch[0] - 12 + line[s], t, s16 * (s === 0 || s === 8 ? 1.8 : 0.9));
+            // Guitare rythmique « chicken scratch »
+            if (s % 2 === 1) this.scratch(ch, t, 0.035, false);
+            if (s === 2 || s === 10) this.scratch(ch, t, 0.12, true);
         }
     },
 
+    /* ---------- Instruments ---------- */
     env(g, t, peak, a, d) {
         g.gain.setValueAtTime(0.0001, t);
         g.gain.exponentialRampToValueAtTime(peak, t + a);
@@ -1272,7 +1373,7 @@ const Sound = {
         return o;
     },
 
-    pad(ch, t, dur) {
+    pad(ch, t, dur, level) {
         const c = this.ctx;
         const f = c.createBiquadFilter();
         f.type = "lowpass";
@@ -1280,35 +1381,129 @@ const Sound = {
         f.frequency.linearRampToValueAtTime(1300, t + dur * 0.5);
         f.frequency.linearRampToValueAtTime(600, t + dur);
         const g = c.createGain();
+        const lv = level || 0.022;
         g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.022, t + 0.8);
-        g.gain.setValueAtTime(0.022, t + dur - 0.3);
+        g.gain.exponentialRampToValueAtTime(lv, t + Math.min(0.8, dur * 0.3));
+        g.gain.setValueAtTime(lv, t + dur - 0.3);
         g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.9);
         f.connect(g); g.connect(this.chain.out); g.connect(this.chain.revSend);
         ch.forEach((m) => [-7, 7].forEach((det) => { this.osc("sawtooth", this.hz(m), t, dur + 1, f).detune.value = det; }));
     },
 
-    pluck(m, t) {
+    keys(m, t, dur, peak) {
         const g = this.ctx.createGain();
-        this.env(g, t, 0.08, 0.005, 0.5);
+        this.env(g, t, peak || 0.08, 0.005, dur || 0.5);
         g.connect(this.chain.out); g.connect(this.chain.delaySend); g.connect(this.chain.revSend);
-        this.osc("triangle", this.hz(m), t, 0.6, g);
+        this.osc("triangle", this.hz(m), t, (dur || 0.5) + 0.1, g);
     },
 
-    bass(m, t, dur) {
+    piano(m, t, dur) {
+        const c = this.ctx, g = c.createGain();
+        this.env(g, t, 0.09, 0.004, dur);
+        g.connect(this.chain.out); g.connect(this.chain.revSend); g.connect(this.chain.delaySend);
+        this.osc("sine", this.hz(m), t, dur, g);
+        const g2 = c.createGain();
+        this.env(g2, t, 0.025, 0.003, dur * 0.35);
+        g2.connect(g);
+        this.osc("triangle", this.hz(m) * 2, t, dur * 0.4, g2);
+    },
+
+    bell(m, t, peak) {
+        // Petite FM : un modulateur au ratio 3.5 donne un timbre de cloche
+        const c = this.ctx, g = c.createGain();
+        this.env(g, t, peak || 0.05, 0.003, 1.3);
+        g.connect(this.chain.out); g.connect(this.chain.delaySend); g.connect(this.chain.revSend);
+        const car = this.osc("sine", this.hz(m), t, 1.4, g);
+        const mod = c.createOscillator(), mg = c.createGain();
+        mod.frequency.setValueAtTime(this.hz(m) * 3.5, t);
+        mg.gain.setValueAtTime(this.hz(m) * 2, t);
+        mg.gain.exponentialRampToValueAtTime(1, t + 1.2);
+        mod.connect(mg); mg.connect(car.frequency);
+        mod.start(t); mod.stop(t + 1.45);
+    },
+
+    stab(ch, t, dur) {
+        const c = this.ctx, f = c.createBiquadFilter(), g = c.createGain();
+        f.type = "lowpass"; f.Q.value = 4;
+        f.frequency.setValueAtTime(2600, t);
+        f.frequency.exponentialRampToValueAtTime(500, t + dur);
+        this.env(g, t, 0.05, 0.004, dur);
+        f.connect(g); g.connect(this.chain.out); g.connect(this.chain.delaySend); g.connect(this.chain.revSend);
+        ch.forEach((m) => this.osc("sawtooth", this.hz(m + 12), t, dur + 0.05, f));
+    },
+
+    arp(m, t, dur) {
+        const c = this.ctx, f = c.createBiquadFilter(), g = c.createGain();
+        f.type = "lowpass"; f.frequency.value = 2600;
+        this.env(g, t, 0.035, 0.003, dur);
+        f.connect(g); g.connect(this.chain.out); g.connect(this.chain.delaySend);
+        this.osc("square", this.hz(m), t, dur, f);
+    },
+
+    bass(m, t, dur, peak) {
         const g = this.ctx.createGain();
-        this.env(g, t, 0.26, 0.02, dur);
+        this.env(g, t, peak || 0.26, 0.02, dur);
         g.connect(this.chain.out);
         this.osc("sine", this.hz(m), t, dur + 0.05, g);
     },
 
-    kick(t) {
+    sawBass(m, t, dur) {
+        const c = this.ctx, f = c.createBiquadFilter(), g = c.createGain();
+        f.type = "lowpass"; f.Q.value = 2;
+        f.frequency.setValueAtTime(900, t);
+        f.frequency.exponentialRampToValueAtTime(220, t + dur);
+        this.env(g, t, 0.13, 0.005, dur);
+        f.connect(g); g.connect(this.chain.out);
+        this.osc("sawtooth", this.hz(m), t, dur, f);
+    },
+
+    slap(m, t, dur) {
+        const c = this.ctx, f = c.createBiquadFilter(), g = c.createGain();
+        f.type = "lowpass"; f.Q.value = 6;
+        f.frequency.setValueAtTime(2200, t);
+        f.frequency.exponentialRampToValueAtTime(300, t + 0.12);
+        this.env(g, t, 0.2, 0.003, dur);
+        f.connect(g); g.connect(this.chain.out);
+        this.osc("square", this.hz(m), t, dur, f);
+        this.osc("sine", this.hz(m), t, dur, g);
+    },
+
+    acid(m, t, dur, cutoff, accent) {
+        const c = this.ctx, f = c.createBiquadFilter(), g = c.createGain(), sh = c.createWaveShaper();
+        f.type = "lowpass"; f.Q.value = 16;
+        f.frequency.setValueAtTime(cutoff * (accent ? 3.2 : 2), t);
+        f.frequency.exponentialRampToValueAtTime(Math.max(120, cutoff * 0.5), t + dur);
+        sh.curve = this.drive;
+        this.env(g, t, accent ? 0.024 : 0.014, 0.003, dur);
+        f.connect(sh); sh.connect(g); g.connect(this.chain.out); g.connect(this.chain.delaySend);
+        this.osc("sawtooth", this.hz(m), t, dur, f);
+    },
+
+    b808(m, t, dur, glideTo) {
+        const c = this.ctx, g = c.createGain(), sh = c.createWaveShaper();
+        sh.curve = this.drive;
+        this.env(g, t, 0.34, 0.004, dur);
+        sh.connect(g); g.connect(this.chain.out);
+        const o = this.osc("sine", this.hz(m) * 1.8, t, dur, sh);
+        o.frequency.exponentialRampToValueAtTime(this.hz(m), t + 0.05);
+        if (glideTo != null) o.frequency.exponentialRampToValueAtTime(this.hz(glideTo), t + dur * 0.6);
+    },
+
+    scratch(ch, t, dec, open) {
+        const c = this.ctx, f = c.createBiquadFilter(), g = c.createGain();
+        f.type = "bandpass"; f.frequency.value = open ? 1600 : 1200; f.Q.value = 1.2;
+        this.env(g, t, open ? 0.06 : 0.04, 0.002, dec);
+        f.connect(g); g.connect(this.chain.out); if (open) g.connect(this.chain.revSend);
+        ch.forEach((m) => this.osc("sawtooth", this.hz(m + 12), t, dec + 0.02, f));
+    },
+
+    kick(t, peak) {
         const c = this.ctx, g = c.createGain();
-        this.env(g, t, 0.55, 0.003, 0.32);
+        this.env(g, t, peak || 0.55, 0.003, 0.32);
         g.connect(this.chain.out);
         const o = c.createOscillator();
         o.type = "sine";
-        o.frequency.setValueAtTime(120, t);
+        o.frequency.setValueAtTime(130, t);
         o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
         o.connect(g); o.start(t); o.stop(t + 0.4);
     },
@@ -1325,8 +1520,14 @@ const Sound = {
         src.stop(t + dec + 0.05);
     },
 
-    snare(t) { this.noiseHit(t, "bandpass", 1900, 0.15, 0.18, true); },
+    snare(t, peak, dec) { this.noiseHit(t, "bandpass", 1900, peak || 0.15, dec || 0.18, true); },
     hat(t, v) { this.noiseHit(t, "highpass", 7500, v, 0.05, false); },
+    openHat(t, v) { this.noiseHit(t, "highpass", 6800, v, 0.24, false); },
+    clap(t, peak) {
+        // Trois impacts rapprochés + une queue : le « clap » de boîte à rythmes
+        [0, 0.011, 0.022].forEach((d) => this.noiseHit(t + d, "bandpass", 1400, peak || 0.14, 0.03, false));
+        this.noiseHit(t + 0.03, "bandpass", 1300, (peak || 0.14) * 0.8, 0.16, true);
+    },
 
     levels() {
         if (!this.ctx || !this.running) return null;
