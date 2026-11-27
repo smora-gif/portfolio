@@ -698,6 +698,29 @@ function render() {
     fitHeroTitle();
 }
 
+/* Transition entre pages (View Transitions API) :
+   la pochette / la photo cliquée se transforme en en-tête de la page suivante. */
+let morphSource = null;
+function renderWithTransition() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce || document.body.classList.contains("intro-open")) { render(); return; }
+    const src = morphSource && morphSource.isConnected ? morphSource : null;
+    morphSource = null;
+    if (src) src.style.viewTransitionName = "morph";
+    let dst = null;
+    const vt = document.startViewTransition(function () {
+        if (src) src.style.viewTransitionName = "";
+        render();
+        dst = src ? $(".hero-cover, .artist-avatar", view) : null;
+        if (dst) dst.style.viewTransitionName = "morph";
+    });
+    const cleanup = function () { if (dst) dst.style.viewTransitionName = ""; };
+    // Une transition peut être annulée (onglet en arrière-plan, clic rapide) : sans gravité
+    vt.ready.catch(function () {});
+    vt.updateCallbackDone.catch(function () {});
+    vt.finished.then(cleanup, cleanup);
+}
+
 /* Ajuste la taille du grand titre pour qu'il tienne sur une ligne (comme sur les pages d'album) */
 function fitHeroTitle() {
     const el = $(".hero-title", view);
@@ -2080,7 +2103,7 @@ document.addEventListener("DOMContentLoaded", function () {
     $$("[data-progress]").forEach((el) => { if (!el.classList.contains("pl-mobile-progress")) makeSlider(el, seek); });
     makeSlider($("#volume"), setVolume);
 
-    window.addEventListener("hashchange", render);
+    window.addEventListener("hashchange", renderWithTransition);
     $("#btn-sound").addEventListener("click", toggleSound);
     $("#btn-lyrics").addEventListener("click", function () { if (state.route === "lyrics") history.back(); else go("lyrics"); });
     ["wheel", "touchmove"].forEach((ev) => main.addEventListener(ev, () => { userScrollTs = Date.now(); }, { passive: true }));
