@@ -291,5 +291,81 @@ body.intro-open .app { visibility: hidden; }
     .iv-r { transition: opacity 0.3s; transform: none; }
 }
 
+/* ---------- Transition intro → album ---------- */
+.iv-trans {
+    --tx: 50vw; --ty: 50vh; --tc: #3b2a6b;
+    position: fixed; inset: 0;
+    z-index: 310;
+    display: grid; place-items: center;
+    color: #fff;
+    background:
+        radial-gradient(80% 70% at 50% 40%, color-mix(in srgb, var(--tc) 85%, #fff) 0%, var(--tc) 45%, color-mix(in srgb, var(--tc) 40%, #000) 100%);
+    clip-path: circle(0 at var(--tx) var(--ty));
+    visibility: hidden;
+    pointer-events: none;
+}
+.iv-trans.on {
+    visibility: visible;
+    pointer-events: auto;
+    clip-path: circle(150vmax at var(--tx) var(--ty));
+    transition: clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.iv-trans.out {
+    transform: translateY(-100%);
+    transition: transform 0.95s cubic-bezier(0.8, 0, 0.15, 1);
+}
+.iv-trans-inner {
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    text-align: center; padding: 0 16px;
+}
+.iv-trans.out .iv-trans-inner {
+    transform: translateY(30vh);
+    opacity: 0;
+    transition: transform 0.95s cubic-bezier(0.8, 0, 0.15, 1), opacity 0.5s ease;
+}
+.iv-trans-disc {
+    position: relative;
+    width: clamp(120px, 22vmin, 200px); aspect-ratio: 1;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, #111 0 2px, #1c1c1c 2px 4px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    display: grid; place-items: center;
+    opacity: 0; transform: scale(0.6) rotate(-90deg);
+}
+.iv-trans-disc img { width: 42%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+.iv-trans-disc i { position: absolute; width: 6%; aspect-ratio: 1; border-radius: 50%; background: var(--tc); }
+.iv-trans-kicker, .iv-trans-title, .iv-trans-sub { opacity: 0; transform: translateY(24px); }
+.iv-trans-kicker {
+    display: flex; align-items: center; gap: 10px; margin: 8px 0 0;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+}
+.iv-trans-title {
+    font-family: "Anton", "Impact", "Arial Narrow", sans-serif;
+    font-size: clamp(56px, 12vw, 180px); line-height: 0.9; letter-spacing: 0.01em;
+}
+.iv-trans-sub { font-size: 15px; font-weight: 600; opacity: 0.8; }
+.iv-trans.on .iv-trans-disc { animation: ivTransDisc 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s forwards; }
+.iv-trans.on .iv-trans-kicker { animation: ivTransUp 0.6s var(--ease) 0.45s forwards; }
+.iv-trans.on .iv-trans-title  { animation: ivTransUp 0.7s var(--ease) 0.52s forwards; }
+.iv-trans.on .iv-trans-sub    { animation: ivTransUp 0.6s var(--ease) 0.62s forwards; }
+@keyframes ivTransDisc {
+    0%   { opacity: 0; transform: scale(0.6) rotate(-90deg); }
+    40%  { opacity: 1; transform: scale(1) rotate(60deg); }
+    100% { opacity: 1; transform: scale(1) rotate(320deg); }
+}
+@keyframes ivTransUp { to { opacity: 1; transform: none; } }
+
+/* L'app arrive « par-dessous » pendant que le rideau remonte */
+body.app-reveal .app { animation: ivAppReveal 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards; }
+@keyframes ivAppReveal {
+    from { opacity: 0; transform: translateY(6vh) scale(0.97); filter: blur(6px); }
+    to   { opacity: 1; transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .iv-trans { display: none; }
+    body.app-reveal .app { animation: none; }
+}
+
 /* Entrée « L'intro » dans la bibliothèque */
 .intro-thumb { background: linear-gradient(135deg, #d4ff3f, #3b2a6b) !important; color: #fff; }

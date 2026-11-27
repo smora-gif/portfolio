@@ -1,0 +1,82 @@
+/* =====================================================================
+   FX — animations au clic sur les titres
+   ===================================================================== */
+
+/* ---------- Onde au point de clic ---------- */
+.fx-host { position: relative; }
+.fx-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: 0; }
+.fx-ripple {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(circle, color-mix(in srgb, var(--green) 45%, transparent) 0%, color-mix(in srgb, var(--green) 12%, transparent) 40%, transparent 70%);
+    transform: scale(0);
+    animation: fxRipple 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes fxRipple {
+    60% { opacity: 1; }
+    to  { transform: scale(1); opacity: 0; }
+}
+
+/* ---------- Ligne choisie : balayage lumineux + léger rebond ---------- */
+.track-row.fx-picked { animation: fxRowPop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.track-row.fx-picked::before {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--green) 28%, transparent), transparent);
+    transform: translateX(-100%);
+    animation: fxSweep 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.track-row.fx-picked .main-text { animation: fxTitleGlow 0.9s ease; }
+@keyframes fxRowPop { 0% { transform: scale(1); } 35% { transform: scale(0.985); } 100% { transform: scale(1); } }
+@keyframes fxSweep { to { transform: translateX(100%); } }
+@keyframes fxTitleGlow { 30% { text-shadow: 0 0 18px color-mix(in srgb, var(--green) 80%, transparent); } }
+
+/* ---------- Pochette qui vole jusqu'au lecteur ---------- */
+.fx-fly {
+    position: fixed;
+    z-index: 400;
+    object-fit: cover;
+    pointer-events: none;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 0 2px color-mix(in srgb, var(--green) 60%, transparent);
+    will-change: transform;
+}
+
+/* Arrivée dans le lecteur */
+.pl-cover-btn.fx-land { animation: fxLand 0.55s cubic-bezier(0.3, 1.8, 0.5, 1); }
+@keyframes fxLand {
+    0%   { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 70%, transparent); }
+    35%  { transform: scale(1.18); }
+    100% { transform: scale(1); box-shadow: 0 0 0 14px transparent; }
+}
+#player.fx-flash .pl-text { animation: fxTextIn 0.5s var(--ease); }
+#player.fx-flash .pl-play { animation: fxPlayPulse 0.6s ease; }
+@keyframes fxTextIn { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fxPlayPulse { 40% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--green) 30%, transparent); } }
+
+/* ---------- Panneau « En lecture » : entrée en cascade ---------- */
+#np.np-swap .np-hero-img { animation: fxHeroIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+#np.np-swap .np-hero-glow { animation: fxGlowIn 1s ease; }
+#np.np-swap .np-titles > * { animation: fxRise 0.55s var(--ease) backwards; }
+#np.np-swap .np-titles > *:nth-child(2) { animation-delay: 0.07s; }
+#np.np-swap .np-titleline .like-btn { animation: fxRise 0.55s var(--ease) 0.12s backwards; }
+#np.np-swap .np-card { animation: fxRise 0.6s var(--ease) backwards; }
+#np.np-swap .np-card:nth-of-type(1) { animation-delay: 0.14s; }
+#np.np-swap .np-card:nth-of-type(2) { animation-delay: 0.2s; }
+#np.np-swap .np-card:nth-of-type(3) { animation-delay: 0.26s; }
+#np.np-swap .np-card:nth-of-type(4) { animation-delay: 0.32s; }
+@keyframes fxHeroIn {
+    from { clip-path: inset(0 0 100% 0 round 8px); transform: scale(1.12); filter: blur(10px) saturate(1.6); }
+    to   { clip-path: inset(0 0 0 0 round 8px); transform: none; filter: none; }
+}
+@keyframes fxGlowIn { from { opacity: 0; transform: scale(0.6); } }
+@keyframes fxRise { from { opacity: 0; transform: translateY(18px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-ripple, .fx-fly { display: none; }
+    .track-row.fx-picked, .track-row.fx-picked::before, .track-row.fx-picked .main-text,
+    .pl-cover-btn.fx-land, #player.fx-flash *, #np.np-swap * { animation: none !important; }
+}
