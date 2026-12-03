@@ -62,11 +62,25 @@ const pdfLink = (href) =>
     '<a class="btn-green" href="' + href + '" target="_blank" rel="noopener">' + icon("download", 16) + "OUVRIR LE DOCUMENT COMPLET (PDF)</a>";
 const arrow = '<svg class="project-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>';
 
-function project(title, desc, photos) {
+/* opts.video : { src, poster, cap } → courte vidéo de démonstration
+   opts.links : [{ label, href }] → boutons « Tester », « Voir le code »… */
+function project(title, desc, photos, opts) {
+    opts = opts || {};
+    const video = opts.video
+        ? '<figure class="project-video"><video src="' + opts.video.src + '" poster="' + opts.video.poster + '" controls muted playsinline preload="none"></video>' +
+            '<figcaption>' + icon("play", 14) + (opts.video.cap || "Démo vidéo") + '</figcaption></figure>'
+        : '';
+    const links = opts.links && opts.links.length
+        ? '<div class="project-links">' + opts.links.map(function (l) {
+            return '<a class="project-link" href="' + l.href + '" target="_blank" rel="noopener">' + icon(l.icon || "external", 16) + l.label + '</a>';
+        }).join('') + '</div>'
+        : '';
     return '<div class="project-block">' +
-        '<button class="project-header-click" type="button"><span class="project-block-title">' + title + '</span>' + arrow + '</button>' +
+        '<button class="project-header-click" type="button"><span class="project-block-title">' + title + '</span>' +
+            (opts.video ? '<span class="project-badge">Vidéo</span>' : '') + arrow + '</button>' +
         '<div class="project-body"><div class="project-inner">' +
             (desc ? '<div class="project-desc">' + desc + '</div>' : '') +
+            video + links +
             '<div class="project-gallery">' + photos.map(function (p) {
                 return '<figure class="project-photo-item"><img src="' + p.src + '" alt="' + p.alt + '" loading="lazy" onerror="this.parentElement.classList.add(\'missing\')">' +
                     (p.cap ? '<figcaption>' + p.cap + '</figcaption>' : '') + '</figure>';
@@ -189,39 +203,53 @@ const TRACKS = [
     {
         id: 3, title: "COMPÉTENCES", sub: "Tech stack, langages et outils maîtrisés", duration: "3:36",
         art: "Images/ImageCompetences.png", hero: "Images/ImageCompetences.png", color: "#b0492e",
-        content: skillsContent(),
-        lyrics: [
-            "Ma stack en rotation :",
-            "C#, JavaScript, HTML et CSS pour construire,",
-            "MySQL pour les données, C++ pour les bases.",
-            "Git, Linux et VS Code au quotidien, N8N pour automatiser.",
-            "Les six blocs du BTS SIO, mis en pratique chez Everial et en projets.",
-            "Gérer le patrimoine, répondre aux incidents,",
-            "développer la présence en ligne, travailler en mode projet,",
-            "mettre un service à disposition, et continuer d'apprendre.",
-            "Featuring Psychologie : analyse, rigueur,",
-            "et toujours comprendre l'utilisateur avant de coder."
-        ]
+        content: skillsContent()
     },
     {
-        id: 4, title: "PROJETS", sub: "Projets d'école (Kuzco, Kahoot, Tier List) et Everial", duration: "3:33",
+        id: 4, title: "PROJETS", sub: "Expostar, projets d'école (Kuzco, Kahoot, Tier List, GSB, BrickFinder) et Everial", duration: "3:33",
         art: "Images/ImageProjets.png", hero: "Images/ImageProjets.png", color: "#2d7a4a", explicit: true,
         content:
-            '<p><strong>Projets réalisés à l\'École (BTS SIO SLAM)</strong><br>Découvrez mes réalisations interactives développées au cours de ma formation :</p>' +
+            '<p><strong>Projets réalisés à l\'École (BTS SIO SLAM) et en personnel</strong><br>Chaque projet a sa courte vidéo de démonstration — et Expostar se teste en direct :</p>' +
             '<div class="projects-container">' +
+            project("EXPOSTAR (Planificateur d'expositions en 3D)",
+                "<strong>Description :</strong> Application web qui permet de dessiner une salle d'exposition (dimensions, forme, murs, sol), d'y placer des œuvres depuis un catalogue, puis de la parcourir en 3D à hauteur des yeux ou en visite guidée automatique.<br>" +
+                "<strong>Fonctionnalités :</strong> vue 3D et vue en plan, catalogue d'objets personnalisable, création d'un plan à partir d'un document ou d'un modèle 3D, sauvegarde des plans et exports (PDF, CSV, image).<br>" +
+                "<strong>En ligne :</strong> déployée sur Vercel, testable directement depuis le navigateur.",
+                [], {
+                    video: { src: "Videos/expostar.mp4", poster: "Videos/expostar.jpg", cap: "Démo : créer une salle, placer les œuvres, visite 3D" },
+                    links: [{ label: "Tester en direct", href: "https://expo-star.vercel.app/", icon: "external" }]
+                }) +
             project("KUZCO (Système de filtre lama)",
                 "<strong>Description :</strong> Projet de développement web basé sur les technologies HTML5, CSS3 et JavaScript. L'objectif principal était de concevoir une application capable de répliquer de manière dynamique un filtre visuel interactif (type Snapchat) appliquant des éléments de lama sur un flux d'image.<br>" +
                 "<strong>Compétences clés :</strong> Intégration de maquettes, gestion du positionnement absolu/relatif pour superposer les éléments graphiques et manipulation dynamique du DOM en JavaScript.",
-                [{ src: "Images/KUZCO.png", alt: "Kuzco 1" }]) +
+                [{ src: "Images/KUZCO.png", alt: "Kuzco 1" }],
+                { video: { src: "Videos/kuzco.mp4", poster: "Videos/kuzco.jpg", cap: "Démo : choisir un filtre et prendre une capture" } }) +
             project("KAHOOT (Application dynamique de Quiz)",
                 "<strong>Description :</strong> Développement éducatif d'une application de type \"Kahoot\" en C# (Windows Forms ou WPF) afin d'appréhender les concepts fondamentaux de la programmation orientée objet (POO) et la création d'interfaces graphiques. Conception et manipulation des composants graphiques (TextBox, Labels, Buttons).<br>" +
                 "<strong>Livrables :</strong> Code source C#<br>" +
                 "<strong>Compétences clés acquises :</strong> Manipulation des variables, gestion de l'environnement graphique (TextBox, Labels, Buttons).",
-                [{ src: "Images/Kahoot.png", alt: "Kahoot 1" }, { src: "Images/Kahoot2.png", alt: "Kahoot 2" }]) +
+                [{ src: "Images/Kahoot.png", alt: "Kahoot 1" }, { src: "Images/Kahoot2.png", alt: "Kahoot 2" }],
+                { video: { src: "Videos/kahoot.mp4", poster: "Videos/kahoot.jpg", cap: "Démo : créer une question puis jouer" } }) +
             project("TIER LIST (Générateur personnalisé)",
                 "<strong>Description :</strong> Conception et développement front-end d'une application web de type \"Tier List\" permettant la classification visuelle d'éléments par glisser-déposer (Drag and Drop).<br>" +
                 "<strong>Compétences clés acquises :</strong> Fonctionnalités de glisser-déposer (Drag and Drop), structuration et alignement CSS avec Flexbox.",
-                [{ src: "Images/TierList.png", alt: "Tier List 1" }]) +
+                [{ src: "Images/TierList.png", alt: "Tier List 1" }],
+                { video: { src: "Videos/tierlist.mp4", poster: "Videos/tierlist.jpg", cap: "Démo : glisser-déposer les éléments dans les rangs" } }) +
+            project("GSB ORDONNANCES (Application C# pour médecins)",
+                "<strong>Description :</strong> Application de bureau en C# (.NET 8, Windows Forms) réalisée pour le contexte du laboratoire Galaxy Swiss Bourdin. Un médecin se connecte avec son numéro RPPS, gère ses patients (création, recherche, fiche détaillée avec pathologies et allergies) et rédige des ordonnances : médicaments, posologie et durée.<br>" +
+                "<strong>Technique :</strong> architecture en couches (Vues, Contrôleurs, Modèles, accès aux données), base MySQL 8 sous Docker, requêtes paramétrées avec MySql.Data.<br>" +
+                "<strong>Compétences clés :</strong> POO en C#, conception d'une base relationnelle, sécurité des accès aux données.",
+                [], { video: { src: "Videos/ordonnances.mp4", poster: "Videos/ordonnances.jpg", cap: "Démo : connexion, patients et ordonnance" } }) +
+            project("GSB APPLIFRAIS (Gestion des notes de frais)",
+                "<strong>Description :</strong> Application web full-stack de gestion des frais des visiteurs médicaux GSB. Le visiteur saisit et clôture sa fiche du mois ; le comptable la contrôle, la valide, la met en paiement puis la marque remboursée.<br>" +
+                "<strong>Technique :</strong> React 18, Vite et Tailwind CSS côté client ; API Node.js / Express avec authentification JWT ; base MongoDB.<br>" +
+                "<strong>Maintenance :</strong> reprise d'une version livrée avec 10 tickets d'incident à diagnostiquer et corriger côté front et API, sans rien casser.",
+                [], { video: { src: "Videos/applifrais.mp4", poster: "Videos/applifrais.jpg", cap: "Démo : parcours visiteur et comptable" } }) +
+            project("BRICKFINDER (API REST + IA de vision)",
+                "<strong>Description :</strong> API qui reçoit la photo d'un tas de briques de construction, en déduit l'inventaire grâce à une IA de vision, puis calcule quels modèles du catalogue sont constructibles et quelles pièces manquent.<br>" +
+                "<strong>Technique :</strong> Node.js, Express 5, Multer (upload), Zod (validation), MongoDB / Mongoose, import des modèles depuis l'API Rebrickable.<br>" +
+                "<strong>Compétences clés :</strong> conception d'une API REST, appels à des API externes, gestion des erreurs HTTP.",
+                [], { video: { src: "Videos/brickfinder.mp4", poster: "Videos/brickfinder.jpg", cap: "Présentation du fonctionnement de l'API" } }) +
             project("EVERIAL (Migration &amp; Écrans Xbound)", "",
                 [{ src: "Images/everial1.png", alt: "Everial 1", cap: "Montée d'une nouvelle version d'application" },
                  { src: "Images/everial2.png", alt: "Everial 2", cap: "Écran pour l'équipe de saisie" }]) +
@@ -593,15 +621,23 @@ const VIEWS = {
         if (!t) {
             state.lyr = null;
             return '<div class="page lyrics"><div class="empty"><span class="empty-ico">' + icon("mic", 48) + '</span>' +
-                '<h2>Lancez un titre pour afficher les paroles</h2><p>Chaque section du portfolio a ses propres « paroles », synchronisées avec la lecture.</p>' +
+                '<h2>Lancez un titre pour voir ses temps forts</h2><p>Chaque section du portfolio a ses mots-clés, chiffres et images, synchronisés avec la lecture.</p>' +
                 '<button class="white-btn" data-open-track="1">Lancer PORTFOLIO</button></div></div>';
         }
-        const lines = lyricLines(t);
-        state.lyr = { id: t.id, starts: lyricStarts(lines, toSec(t.duration)), idx: -1 };
+        const moments = momentsFor(t);
+        // Temps égal pour chaque moment (après 2 s d'intro, jusqu'à 4 s de la fin)
+        const dur = toSec(t.duration), usable = Math.max(10, dur - 6);
+        state.lyr = { id: t.id, starts: moments.map((m, i) => 2 + (i * usable) / moments.length), idx: -1 };
         return '<div class="page lyrics">' +
-            '<div class="ly-head"><img src="' + t.art + '" alt=""><div><span>Paroles</span><strong>' + t.title + '</strong><em>' + ARTIST.name + '</em></div></div>' +
-            '<div class="ly-lines">' + lines.map((l, i) => '<p class="ly-line" data-i="' + i + '" role="button" tabindex="0">' + esc(l) + '</p>').join("") + '</div>' +
-            '<p class="ly-credit">Paroles écrites par Sebastian Mora · cliquez sur une ligne pour y accéder</p>' +
+            '<div class="ly-head"><img src="' + t.art + '" alt=""><div><span>Temps forts</span><strong>' + t.title + '</strong><em>' + ARTIST.name + '</em></div></div>' +
+            '<div class="ly-lines mo-list">' + moments.map((m, i) =>
+                '<div class="ly-line mo' + (m.img ? ' has-img' : m.num != null ? ' has-num' : '') + '" data-i="' + i + '" role="button" tabindex="0">' +
+                    momentVisual(m) +
+                    '<span class="mo-text">' + (m.tag ? '<span class="mo-tag">' + m.tag + '</span>' : '') +
+                        '<strong class="mo-kw">' + m.kw + '</strong>' + (m.sub ? '<span class="mo-sub">' + m.sub + '</span>' : '') + '</span>' +
+                '</div>'
+            ).join("") + '</div>' +
+            '<p class="ly-credit">Cliquez sur un temps fort pour y accéder</p>' +
         '</div>';
     },
 
@@ -626,7 +662,7 @@ function actionBar(ctx) {
 function footerHTML() {
     return '<footer class="page-foot">' +
         '<div class="foot-cols">' +
-            '<div><h4>Portfolio</h4><a href="#/album" data-route="album">L\'album</a><a href="#/artist" data-route="artist">L\'artiste</a><a href="#/search" data-route="search">Rechercher</a><a href="#/lyrics" data-route="lyrics">Paroles</a><a href="#" data-intro>Revoir l\'intro</a></div>' +
+            '<div><h4>Portfolio</h4><a href="#/album" data-route="album">L\'album</a><a href="#/artist" data-route="artist">L\'artiste</a><a href="#/search" data-route="search">Rechercher</a><a href="#/lyrics" data-route="lyrics">Temps forts</a><a href="#" data-intro>Revoir l\'intro</a></div>' +
             '<div><h4>Documents</h4><a href="Images/Mon_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a><a href="Images/MORA Sebastian - E5---------.pdf" target="_blank" rel="noopener">Tableau de synthèse E5 (PDF)</a></div>' +
             '<div><h4>Raccourcis</h4><span><kbd>Espace</kbd> Lecture / pause</span><span><kbd>Ctrl</kbd> + <kbd>→</kbd> Suivant</span><span><kbd>/</kbd> Rechercher</span><span><kbd>L</kbd> Liker le titre</span><span><kbd>M</kbd> Couper le son</span></div>' +
         '</div>' +
@@ -1692,8 +1728,78 @@ function drawViz(data, ts) {
 --------------------------------------------------------------------- */
 let userScrollTs = 0;
 
+/* ---------- Temps forts : mots-clés, chiffres et images synchronisés ----------
+   Chaque élément : { kw: mot-clé, sub: détail, num + unit: grand chiffre animé,
+   img: image, tag: petite étiquette }. Ils défilent pendant la lecture du titre. */
+const MOMENTS = {
+    1: [
+        { kw: "Sebastian Mora", sub: "Futur développeur d'applications", img: "Images/PhotoArtist.jpeg" },
+        { num: 24, unit: "ans", kw: "Étudiant", sub: "Nexa Digital School" },
+        { tag: "Étape 1", kw: "Bac SES", sub: "Option Mathématiques" },
+        { num: 2, unit: "ans", kw: "Psychologie", sub: "Rigueur, analyse, sens de l'UX" },
+        { tag: "Le virage", kw: "Réorientation", sub: "Vers le développement d'applications" },
+        { tag: "Aujourd'hui", kw: "BTS SIO SLAM", sub: "Solutions logicielles et applications métiers" },
+        { tag: "Objectif", kw: "Des outils concrets", sub: "Résoudre des problèmes complexes" }
+    ],
+    2: [
+        { kw: "Everial", sub: "Gestion documentaire, archivage, dématérialisation", img: "Images/entreprise.png" },
+        { num: 51, unit: "M€", kw: "Chiffre d'affaires" },
+        { num: 600, kw: "Collaborateurs" },
+        { num: 12, kw: "Sites en France", sub: "+ 4 filiales : Canada, Suisse, Maurice, Monaco" },
+        { tag: "Technologies", kw: "OCR · LAD · RAD", sub: "Extraction automatique des données" },
+        { tag: "Logiciels maison", kw: "Wizidee & Enoxa", sub: "Capture intelligente et GED" },
+        { tag: "Mon rôle", kw: "Technicien d'exploitation", sub: "Supervision, debugging, maintenance corrective" }
+    ],
+    3: [
+        { kw: "Ma stack", sub: "Langages, outils et méthodes", img: "Images/ImageCompetences.png" },
+        { num: SKILLS.length, kw: "Technologies", sub: "C#, JavaScript, HTML / CSS, MySQL…" },
+        { tag: "Langages", kw: "C# · JavaScript", sub: "POO, interfaces, web dynamique" },
+        { tag: "Au quotidien", kw: "Git · Linux · VS Code", sub: "Et N8N pour automatiser" },
+        { num: BTS_BLOCKS.length, kw: "Blocs du BTS SIO", sub: "Mis en pratique chez Everial et en projets" },
+        { tag: "Featuring", kw: "Psychologie", sub: "Analyse, rigueur, compréhension de l'utilisateur" }
+    ],
+    4: [
+        { num: 8, kw: "Projets", sub: "École, alternance, TP et projet personnel" },
+        { tag: "En ligne", kw: "Expostar", sub: "Planificateur d'expositions en 3D", img: "Videos/expostar.jpg" },
+        { kw: "Kuzco", sub: "Filtre lama · HTML, CSS, JS", img: "Images/KUZCO.png" },
+        { kw: "Kahoot", sub: "Quiz · C# et POO", img: "Images/Kahoot.png" },
+        { kw: "Tier List", sub: "Glisser-déposer · Flexbox", img: "Images/TierList.png" },
+        { kw: "GSB Ordonnances", sub: "C# · WinForms · MySQL", img: "Videos/ordonnances.jpg" },
+        { kw: "GSB AppliFrais", sub: "React · Express · MongoDB", img: "Videos/applifrais.jpg" },
+        { kw: "BrickFinder", sub: "API REST · IA de vision", img: "Videos/brickfinder.jpg" },
+        { tag: "Alternance", kw: "Everial", sub: "Migration et écrans Xbound" }
+    ],
+    5: [
+        { kw: "Veille techno", sub: "Ce qui bouge dans l'informatique", img: "Images/blockchain.png" },
+        { num: 3, kw: "Sujets suivis", sub: "IA, cybersécurité, données" },
+        { tag: "N°1", kw: "IPO de l'IA", sub: "OpenAI, Anthropic et les budgets IT" },
+        { tag: "N°2", kw: "TrapDoor", sub: "Attaque de la supply chain logicielle" },
+        { tag: "N°3", kw: "Zero Trust", sub: "Fuite Capifrance : la sécurité dès la conception" }
+    ],
+    6: [
+        { kw: "Tableau de synthèse", sub: "Épreuve E5 du BTS SIO", img: "Images/tableau-e5.png" },
+        { tag: "Contenu", kw: "Réalisations pro", sub: "Toutes mes situations au même endroit" },
+        { tag: "Format", kw: "PDF", sub: "À ouvrir depuis cette section" }
+    ],
+    7: [
+        { kw: "Mon CV", sub: "Parcours, compétences, expériences", img: "Images/ImageCV.png" },
+        { tag: "Formation", kw: "BTS SIO SLAM", sub: "Nexa Digital School" },
+        { tag: "Alternance", kw: "Everial", sub: "Technicien d'exploitation" },
+        { tag: "Format", kw: "PDF", sub: "À télécharger" }
+    ]
+};
+
+function momentsFor(t) {
+    return MOMENTS[t.id] || lyricLines(t).map((l) => ({ kw: l }));
+}
+
+function momentVisual(m) {
+    if (m.img) return '<img class="mo-img" src="' + m.img + '" alt="" loading="lazy" onerror="this.remove()">';
+    if (m.num != null) return '<span class="mo-num"><b data-count="' + m.num + '">' + m.num + '</b>' + (m.unit ? '<small>' + m.unit + '</small>' : '') + '</span>';
+    return '';
+}
+
 function lyricLines(t) {
-    if (t.lyrics) return t.lyrics; // paroles écrites à la main (sections très visuelles)
     const raw = t.content
         .replace(/<(br|\/p|\/li|\/h4|\/div|\/figcaption|\/button)[^>]*>/gi, "\n")
         .replace(/<[^>]+>/g, " ")
@@ -1743,6 +1849,7 @@ function updateLyrics() {
         l.classList.toggle("past", i < idx);
     });
     const el = $('.ly-line[data-i="' + idx + '"]', view);
+    if (el) animateCounts(el); // le grand chiffre compte jusqu'à sa valeur
     if (el && Date.now() - userScrollTs > 2500) {
         main.scrollTo({ top: Math.max(0, el.offsetTop - main.clientHeight * 0.35), behavior: "smooth" });
     }
@@ -1752,7 +1859,12 @@ function fillLyricsPreview(t) {
     const card = $("#np-lyrics");
     card.style.setProperty("--ly", t.color);
     extractColor(t.art, t.color).then((c) => card.style.setProperty("--ly", c));
-    $("#np-lyrics-lines").innerHTML = lyricLines(t).slice(0, 4).map((l) => "<p>" + esc(l) + "</p>").join("");
+    $("#np-lyrics-lines").innerHTML = '<div class="mo-mini">' + momentsFor(t).slice(0, 4).map(function (m) {
+        const lead = m.num != null ? '<b>' + m.num + (m.unit ? ' ' + m.unit : '') + '</b>'
+            : m.img ? '<img src="' + m.img + '" alt="" loading="lazy" onerror="this.remove()">'
+            : '<b class="dot"></b>';
+        return '<div class="mo-mini-item">' + lead + '<span><strong>' + m.kw + '</strong>' + (m.sub ? '<em>' + m.sub + '</em>' : '') + '</span></div>';
+    }).join("") + '</div>';
 }
 
 /* ---------------------------------------------------------------------
