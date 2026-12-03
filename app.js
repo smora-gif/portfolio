@@ -206,7 +206,7 @@ const TRACKS = [
         content: skillsContent()
     },
     {
-        id: 4, title: "PROJETS", sub: "Expostar, projets d'école (Kuzco, Kahoot, Tier List, GSB, BrickFinder) et Everial", duration: "3:33",
+        id: 4, title: "PROJETS", sub: "Expostar, StockSync Pro, projets d'école (Kuzco, Kahoot, Tier List, GSB, BrickFinder) et Everial", duration: "3:33",
         art: "Images/ImageProjets.png", hero: "Images/ImageProjets.png", color: "#2d7a4a", explicit: true,
         content:
             '<p><strong>Projets réalisés à l\'École (BTS SIO SLAM) et en personnel</strong><br>Chaque projet a sa courte vidéo de démonstration — et Expostar se teste en direct :</p>' +
@@ -253,6 +253,10 @@ const TRACKS = [
             project("EVERIAL (Migration &amp; Écrans Xbound)", "",
                 [{ src: "Images/everial1.png", alt: "Everial 1", cap: "Montée d'une nouvelle version d'application" },
                  { src: "Images/everial2.png", alt: "Everial 2", cap: "Écran pour l'équipe de saisie" }]) +
+            project("STOCKSYNC PRO (Application web progressive)",
+                "<strong>Description :</strong> PWA de gestion de stocks, d'entrepôts et de factures, installable sur ordinateur ou mobile et utilisable hors connexion. Tableau de bord avec alertes de stock bas, inventaire par catégorie, scanner de codes-barres (entrées et sorties), factures payées, en attente ou échues, rapports graphiques et journal d'audit.<br>" +
+                "<strong>Technique :</strong> HTML, CSS et JavaScript sans framework, Service Worker pour le mode hors ligne, données stockées dans le navigateur, mots de passe hachés (PBKDF2 via Web Crypto), Chart.js, ExcelJS et html5-qrcode.",
+                [], { video: { src: "Videos/stocksync.mp4", poster: "Videos/stocksync.jpg", cap: "Démo : inventaire, scanner, factures et rapports" } }) +
             '</div>'
     },
     {
@@ -1759,7 +1763,7 @@ const MOMENTS = {
         { tag: "Featuring", kw: "Psychologie", sub: "Analyse, rigueur, compréhension de l'utilisateur" }
     ],
     4: [
-        { num: 8, kw: "Projets", sub: "École, alternance, TP et projet personnel" },
+        { num: 9, kw: "Projets", sub: "École, alternance, TP et projets personnels" },
         { tag: "En ligne", kw: "Expostar", sub: "Planificateur d'expositions en 3D", img: "Videos/expostar.jpg" },
         { kw: "Kuzco", sub: "Filtre lama · HTML, CSS, JS", img: "Images/KUZCO.png" },
         { kw: "Kahoot", sub: "Quiz · C# et POO", img: "Images/Kahoot.png" },
@@ -1767,7 +1771,8 @@ const MOMENTS = {
         { kw: "GSB Ordonnances", sub: "C# · WinForms · MySQL", img: "Videos/ordonnances.jpg" },
         { kw: "GSB AppliFrais", sub: "React · Express · MongoDB", img: "Videos/applifrais.jpg" },
         { kw: "BrickFinder", sub: "API REST · IA de vision", img: "Videos/brickfinder.jpg" },
-        { tag: "Alternance", kw: "Everial", sub: "Migration et écrans Xbound" }
+        { tag: "Alternance", kw: "Everial", sub: "Migration et écrans Xbound" },
+        { tag: "Projet perso", kw: "StockSync Pro", sub: "PWA de gestion de stocks, hors ligne", img: "Videos/stocksync.jpg" }
     ],
     5: [
         { kw: "Veille techno", sub: "Ce qui bouge dans l'informatique", img: "Images/blockchain.png" },
