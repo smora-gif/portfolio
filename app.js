@@ -75,6 +75,67 @@ function project(title, desc, photos) {
     '</div>';
 }
 
+/* ---------- Contenu de la section COMPÉTENCES ----------
+   Niveaux : 1 = Notions, 2 = Intermédiaire, 3 = À l'aise (à ajuster librement).
+   « used » : projets où la techno a servi (clic = ouvre la section PROJETS). */
+const SKILLS = [
+    { name: "C#", logo: "csharp/csharp-original", level: 2, cat: "Programmation", used: ["Kahoot"] },
+    { name: "JavaScript", logo: "javascript/javascript-original", level: 2, cat: "Web", used: ["Kuzco", "Tier List"] },
+    { name: "HTML / CSS", logo: "html5/html5-original", level: 3, cat: "Web", used: ["Kuzco", "Tier List", "Portfolio"] },
+    { name: "MySQL", logo: "mysql/mysql-original", level: 2, cat: "Bases de données", used: [] },
+    { name: "C++", logo: "cplusplus/cplusplus-original", level: 1, cat: "Programmation", used: [] },
+    { name: "Git", logo: "git/git-original", level: 2, cat: "Outils", used: ["Projets d'école"] },
+    { name: "Linux", logo: "linux/linux-original", level: 2, cat: "Système", used: ["Everial"] },
+    { name: "VS Code", logo: "vscode/vscode-original", level: 3, cat: "Outils", used: ["Tous les projets"] },
+    { name: "N8N", logo: null, level: 1, cat: "Automatisation", used: [] }
+];
+const SKILL_LEVELS = ["", "Notions", "Intermédiaire", "À l'aise"];
+
+const BTS_BLOCKS = [
+    { t: "Gérer le patrimoine informatique", p: "Supervision quotidienne des flux et des chaînes de dématérialisation chez Everial." },
+    { t: "Répondre aux incidents et aux demandes", p: "Analyse d'incidents, debugging et maintenance corrective du code d'exploitation (Everial)." },
+    { t: "Développer la présence en ligne", p: "Ce portfolio, et des projets web comme Kuzco et la Tier List." },
+    { t: "Travailler en mode projet", p: "Projets d'école (Kahoot, Tier List) : organisation, versionnage avec Git, livrables." },
+    { t: "Mettre à disposition un service informatique", p: "Montée de version d'une application et écrans Xbound pour l'équipe de saisie (Everial)." },
+    { t: "Organiser son développement professionnel", p: "Veille technologique régulière, alternance et ce portfolio." }
+];
+
+const SOFT_SKILLS = [
+    { t: "Analyse & rigueur", p: "Deux ans de psychologie : méthode, esprit critique, sens du détail." },
+    { t: "Compréhension de l'utilisateur", p: "Écouter le besoin réel avant de coder : un vrai atout pour l'UX." },
+    { t: "Résolution de problèmes", p: "Diagnostiquer un incident, isoler la cause, corriger durablement." },
+    { t: "Adaptabilité", p: "Une réorientation choisie vers le développement, menée avec motivation." }
+];
+
+function skillsContent() {
+    const logo = (s) => s.logo
+        ? '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/' + s.logo + '.svg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'sk-mono\',textContent:\'' + s.name.charAt(0) + '\'}))">'
+        : '<span class="sk-mono">' + s.name.charAt(0) + '</span>';
+    const eq = (lvl) => '<span class="sk-eq lvl-' + lvl + '" aria-hidden="true">' + [1, 2, 3, 4, 5, 6].map((i) => '<i style="--k:' + i + '"></i>').join("") + "</span>";
+    const used = (s) => s.used.length
+        ? '<span class="sk-used">' + s.used.map((u) => '<button type="button" class="sk-tag" data-open-track="4">' + u + "</button>").join("") + "</span>"
+        : "";
+
+    return '<p class="sk-lead"><strong>Ma stack en rotation</strong></p>' +
+        '<ol class="sk-list">' + SKILLS.map((s, i) =>
+            '<li class="sk-row" style="--i:' + i + '">' +
+                '<span class="sk-num">' + (i + 1) + "</span>" +
+                '<span class="sk-logo">' + logo(s) + "</span>" +
+                '<span class="sk-main"><span class="sk-name">' + s.name + '</span><span class="sk-cat">' + s.cat + "</span>" + used(s) + "</span>" +
+                '<span class="sk-level">' + eq(s.level) + '<em>' + SKILL_LEVELS[s.level] + "</em></span>" +
+            "</li>"
+        ).join("") + "</ol>" +
+        '<hr class="divider">' +
+        '<p class="sk-lead"><strong>Compétences du BTS SIO</strong><br><span class="muted small">Les six blocs du référentiel, et où je les ai mis en pratique.</span></p>' +
+        '<div class="sk-blocks">' + BTS_BLOCKS.map((b, i) =>
+            '<div class="sk-block" style="--i:' + i + '"><span class="sk-bnum">' + String(i + 1).padStart(2, "0") + "</span>" +
+            "<strong>" + b.t + "</strong><p>" + b.p + "</p></div>"
+        ).join("") + "</div>" +
+        '<hr class="divider">' +
+        '<p class="sk-lead"><strong>Featuring Psychologie</strong><br><span class="muted small">Ce que mes études de psychologie apportent à mon travail de développeur.</span></p>' +
+        '<div class="sk-soft">' + SOFT_SKILLS.map((s) => '<div class="sk-softcard"><strong>' + s.t + "</strong><p>" + s.p + "</p></div>").join("") + "</div>";
+}
+
 const TRACKS = [
     {
         id: 1, title: "PARCOURS", sub: "Mon expérience, formations, qui suis-je?", duration: "3:57",
@@ -128,11 +189,19 @@ const TRACKS = [
     {
         id: 3, title: "COMPÉTENCES", sub: "Tech stack, langages et outils maîtrisés", duration: "3:36",
         art: "Images/ImageCompetences.png", hero: "Images/ImageCompetences.png", color: "#b0492e",
-        content: `
-            <div class="skill-group"><strong>Développement Web :</strong><div class="skill-chips"><span>HTML</span><span>CSS</span></div></div>
-            <div class="skill-group"><strong>Programmation :</strong><div class="skill-chips"><span>C#</span><span>C++</span></div></div>
-            <div class="skill-group"><strong>Bases de données :</strong><div class="skill-chips"><span>MySQL</span></div></div>
-            <div class="skill-group"><strong>Outils &amp; Méthodes :</strong><div class="skill-chips"><span>Git</span><span>VS Code</span><span>Linux</span><span>N8N</span></div></div>`
+        content: skillsContent(),
+        lyrics: [
+            "Ma stack en rotation :",
+            "C#, JavaScript, HTML et CSS pour construire,",
+            "MySQL pour les données, C++ pour les bases.",
+            "Git, Linux et VS Code au quotidien, N8N pour automatiser.",
+            "Les six blocs du BTS SIO, mis en pratique chez Everial et en projets.",
+            "Gérer le patrimoine, répondre aux incidents,",
+            "développer la présence en ligne, travailler en mode projet,",
+            "mettre un service à disposition, et continuer d'apprendre.",
+            "Featuring Psychologie : analyse, rigueur,",
+            "et toujours comprendre l'utilisateur avant de coder."
+        ]
     },
     {
         id: 4, title: "PROJETS", sub: "Projets d'école (Kuzco, Kahoot, Tier List) et Everial", duration: "3:33",
@@ -1624,6 +1693,7 @@ function drawViz(data, ts) {
 let userScrollTs = 0;
 
 function lyricLines(t) {
+    if (t.lyrics) return t.lyrics; // paroles écrites à la main (sections très visuelles)
     const raw = t.content
         .replace(/<(br|\/p|\/li|\/h4|\/div|\/figcaption|\/button)[^>]*>/gi, "\n")
         .replace(/<[^>]+>/g, " ")
