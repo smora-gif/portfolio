@@ -1867,7 +1867,8 @@ function sync() {
     });
     $$(".quick[data-route]").forEach(function (q) {
         const r = q.dataset.route;
-        q.classList.toggle("is-playing", playing && ((r === "liked" && state.queueName === "liked") || (r !== "liked" && state.queueName === "album" && !!state.currentId)));
+        // Seuls l'album et les titres likés sont « en lecture » : l'artiste n'est pas une playlist
+        q.classList.toggle("is-playing", playing && ((r === "liked" && state.queueName === "liked") || (r === "album" && state.queueName === "album" && !!state.currentId)));
     });
     $$("[data-like]").forEach(function (b) {
         const on = state.liked.has(parseInt(b.dataset.like, 10));
