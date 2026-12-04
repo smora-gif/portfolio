@@ -14,7 +14,7 @@
         { name: "StockSync Pro", tag: "PWA · Hors ligne", stack: "Gestion de stocks et de factures", desc: "Inventaire, scanner de codes-barres, factures et rapports, même sans connexion.",
           img: "Images/projets/stocksync.jpg", pos: "70% 30%", video: "Videos/stocksync.mp4", font: "archivo", title: "Stock<br>Sync Pro" },
         { name: "GSB AppliFrais", tag: "React · Express · MongoDB", stack: "Notes de frais des visiteurs médicaux", desc: "Le visiteur saisit sa fiche du mois, le comptable la contrôle, la valide et la met en paiement.",
-          img: "Images/projets/applifrais.jpg", pos: "60% 20%", video: "Videos/applifrais.mp4", font: "playfair", kick: "GSB", title: "AppliFrais" },
+          img: "Images/projets/applifrais.jpg", pos: "50% 0%", video: "Videos/applifrais.mp4", font: "playfair", kick: "GSB", title: "AppliFrais" },
         { name: "GSB Ordonnances", tag: "C# · WinForms · MySQL", stack: "Application de bureau pour médecins", desc: "Connexion RPPS, gestion des patients et rédaction d'ordonnances.",
           img: "Images/projets/ordonnances.png", pos: "45% 50%", video: "Videos/ordonnances.mp4", font: "bebas", kick: "GSB", title: "Ordonnances" },
         { name: "BrickFinder", tag: "API REST · IA de vision", stack: "Photo de briques → modèles constructibles", desc: "Une IA de vision fait l'inventaire, l'API calcule ce qui est constructible.",
