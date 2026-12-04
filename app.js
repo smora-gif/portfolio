@@ -796,9 +796,10 @@ function render() {
         case "home": setAccent(ALBUM.cover, ALBUM.color); bindQuickHover(); break;
         case "album": setAccent(ALBUM.cover, ALBUM.color); break;
         case "artist": setAccent(ARTIST.img, "#7a5a3c"); break;
+        case "projets": main.style.setProperty("--view-color", "#1C2530"); if (window.ProjectsCarousel) ProjectsCarousel.mount(); break;
         case "liked": main.style.setProperty("--view-color", "hsl(250 55% 38%)"); break;
         case "search": main.style.setProperty("--view-color", "#121212"); renderSearchResults(); break;
-        case "lyrics": { const lt = byId(state.currentId); setAccent(lt ? lt.art : ALBUM.cover, lt ? lt.color : ALBUM.color); updateLyrics(); break; }
+        case "lyrics": { const lt = byId(state.currentId); setAccent(lt ? lt.art : ALBUM.cover, lt ? lt.color : ALBUM.color); if (window.ProjectsCarousel && document.getElementById("pc-stage")) ProjectsCarousel.mount(); updateLyrics(); break; }
         default: main.style.setProperty("--view-color", "#222");
     }
     if (route === "search") setTimeout(() => $("#search-input").focus(), 50);
@@ -1849,6 +1850,7 @@ function updateLyrics() {
     for (let i = 0; i < st.length; i++) if (state.elapsed >= st[i]) idx = i;
     if (idx === state.lyr.idx) return;
     state.lyr.idx = idx;
+    if (state.lyr.carousel) { if (idx >= 0 && window.ProjectsCarousel) ProjectsCarousel.follow(idx); return; }
     $$(".ly-line", view).forEach(function (l, i) {
         l.classList.toggle("active", i === idx);
         l.classList.toggle("past", i < idx);
