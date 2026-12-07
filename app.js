@@ -209,54 +209,51 @@ const TRACKS = [
         id: 4, title: "PROJETS", sub: "Expostar, StockSync Pro, projets d'école (Kuzco, Kahoot, Tier List, GSB, BrickFinder) et Everial", duration: "3:33",
         art: "Images/ImageProjets.png", hero: "Images/ImageProjets.png", color: "#2d7a4a", explicit: true,
         content:
-            '<p><strong>Projets réalisés à l\'École (BTS SIO SLAM) et en personnel</strong><br>Chaque projet a sa courte vidéo de démonstration — et Expostar se teste en direct :</p>' +
+            '<p><strong>Projets réalisés à l\'École (BTS SIO SLAM) et en personnel</strong><br>Les principaux projets ont leur vidéo de démonstration — et Expostar se teste en direct :</p>' +
             '<div class="projects-container">' +
             project("EXPOSTAR (Planificateur d'expositions en 3D)",
                 "<strong>Description :</strong> Application web qui permet de dessiner une salle d'exposition (dimensions, forme, murs, sol), d'y placer des œuvres depuis un catalogue, puis de la parcourir en 3D à hauteur des yeux ou en visite guidée automatique.<br>" +
                 "<strong>Fonctionnalités :</strong> vue 3D et vue en plan, catalogue d'objets personnalisable, création d'un plan à partir d'un document ou d'un modèle 3D, sauvegarde des plans et exports (PDF, CSV, image).<br>" +
                 "<strong>En ligne :</strong> déployée sur Vercel, testable directement depuis le navigateur.",
                 [], {
-                    video: { src: "Videos/expostar.mp4", poster: "Videos/expostar.jpg", cap: "Démo : créer une salle, placer les œuvres, visite 3D" },
+                    video: { src: "Videos/expostar.mp4", poster: "Videos/expostar.jpg", cap: "Démo vidéo" },
                     links: [{ label: "Tester en direct", href: "https://expo-star.vercel.app/", icon: "external" }]
                 }) +
             project("KUZCO (Système de filtre lama)",
                 "<strong>Description :</strong> Projet de développement web basé sur les technologies HTML5, CSS3 et JavaScript. L'objectif principal était de concevoir une application capable de répliquer de manière dynamique un filtre visuel interactif (type Snapchat) appliquant des éléments de lama sur un flux d'image.<br>" +
                 "<strong>Compétences clés :</strong> Intégration de maquettes, gestion du positionnement absolu/relatif pour superposer les éléments graphiques et manipulation dynamique du DOM en JavaScript.",
-                [{ src: "Images/KUZCO.png", alt: "Kuzco 1" }],
-                { video: { src: "Videos/kuzco.mp4", poster: "Videos/kuzco.jpg", cap: "Démo : choisir un filtre et prendre une capture" } }) +
+                [{ src: "Images/KUZCO.png", alt: "Kuzco 1" }]) +
             project("KAHOOT (Application dynamique de Quiz)",
                 "<strong>Description :</strong> Développement éducatif d'une application de type \"Kahoot\" en C# (Windows Forms ou WPF) afin d'appréhender les concepts fondamentaux de la programmation orientée objet (POO) et la création d'interfaces graphiques. Conception et manipulation des composants graphiques (TextBox, Labels, Buttons).<br>" +
                 "<strong>Livrables :</strong> Code source C#<br>" +
                 "<strong>Compétences clés acquises :</strong> Manipulation des variables, gestion de l'environnement graphique (TextBox, Labels, Buttons).",
-                [{ src: "Images/Kahoot.png", alt: "Kahoot 1" }, { src: "Images/Kahoot2.png", alt: "Kahoot 2" }],
-                { video: { src: "Videos/kahoot.mp4", poster: "Videos/kahoot.jpg", cap: "Démo : créer une question puis jouer" } }) +
+                [{ src: "Images/Kahoot.png", alt: "Kahoot 1" }, { src: "Images/Kahoot2.png", alt: "Kahoot 2" }]) +
             project("TIER LIST (Générateur personnalisé)",
                 "<strong>Description :</strong> Conception et développement front-end d'une application web de type \"Tier List\" permettant la classification visuelle d'éléments par glisser-déposer (Drag and Drop).<br>" +
                 "<strong>Compétences clés acquises :</strong> Fonctionnalités de glisser-déposer (Drag and Drop), structuration et alignement CSS avec Flexbox.",
-                [{ src: "Images/TierList.png", alt: "Tier List 1" }],
-                { video: { src: "Videos/tierlist.mp4", poster: "Videos/tierlist.jpg", cap: "Démo : glisser-déposer les éléments dans les rangs" } }) +
+                [{ src: "Images/TierList.png", alt: "Tier List 1" }]) +
             project("GSB ORDONNANCES (Application C# pour médecins)",
                 "<strong>Description :</strong> Application de bureau en C# (.NET 8, Windows Forms) réalisée pour le contexte du laboratoire Galaxy Swiss Bourdin. Un médecin se connecte avec son numéro RPPS, gère ses patients (création, recherche, fiche détaillée avec pathologies et allergies) et rédige des ordonnances : médicaments, posologie et durée.<br>" +
                 "<strong>Technique :</strong> architecture en couches (Vues, Contrôleurs, Modèles, accès aux données), base MySQL 8 sous Docker, requêtes paramétrées avec MySql.Data.<br>" +
                 "<strong>Compétences clés :</strong> POO en C#, conception d'une base relationnelle, sécurité des accès aux données.",
-                [], { video: { src: "Videos/ordonnances.mp4", poster: "Videos/ordonnances.jpg", cap: "Démo : connexion, patients et ordonnance" } }) +
+                [], { video: { src: "Videos/ordonnances.mp4", poster: "Videos/ordonnances.jpg", cap: "Démo vidéo" } }) +
             project("GSB APPLIFRAIS (Gestion des notes de frais)",
                 "<strong>Description :</strong> Application web full-stack de gestion des frais des visiteurs médicaux GSB. Le visiteur saisit et clôture sa fiche du mois ; le comptable la contrôle, la valide, la met en paiement puis la marque remboursée.<br>" +
                 "<strong>Technique :</strong> React 18, Vite et Tailwind CSS côté client ; API Node.js / Express avec authentification JWT ; base MongoDB.<br>" +
                 "<strong>Maintenance :</strong> reprise d'une version livrée avec 10 tickets d'incident à diagnostiquer et corriger côté front et API, sans rien casser.",
-                [], { video: { src: "Videos/applifrais.mp4", poster: "Videos/applifrais.jpg", cap: "Démo : parcours visiteur et comptable" } }) +
+                [], { video: { src: "Videos/applifrais.mp4", poster: "Videos/applifrais.jpg", cap: "Démo vidéo" } }) +
             project("BRICKFINDER (API REST + IA de vision)",
                 "<strong>Description :</strong> API qui reçoit la photo d'un tas de briques de construction, en déduit l'inventaire grâce à une IA de vision, puis calcule quels modèles du catalogue sont constructibles et quelles pièces manquent.<br>" +
                 "<strong>Technique :</strong> Node.js, Express 5, Multer (upload), Zod (validation), MongoDB / Mongoose, import des modèles depuis l'API Rebrickable.<br>" +
                 "<strong>Compétences clés :</strong> conception d'une API REST, appels à des API externes, gestion des erreurs HTTP.",
-                [], { video: { src: "Videos/brickfinder.mp4", poster: "Videos/brickfinder.jpg", cap: "Présentation du fonctionnement de l'API" } }) +
+                []) +
             project("EVERIAL (Migration &amp; Écrans Xbound)", "",
                 [{ src: "Images/everial1.png", alt: "Everial 1", cap: "Montée d'une nouvelle version d'application" },
                  { src: "Images/everial2.png", alt: "Everial 2", cap: "Écran pour l'équipe de saisie" }]) +
             project("STOCKSYNC PRO (Application web progressive)",
                 "<strong>Description :</strong> PWA de gestion de stocks, d'entrepôts et de factures, installable sur ordinateur ou mobile et utilisable hors connexion. Tableau de bord avec alertes de stock bas, inventaire par catégorie, scanner de codes-barres (entrées et sorties), factures payées, en attente ou échues, rapports graphiques et journal d'audit.<br>" +
                 "<strong>Technique :</strong> HTML, CSS et JavaScript sans framework, Service Worker pour le mode hors ligne, données stockées dans le navigateur, mots de passe hachés (PBKDF2 via Web Crypto), Chart.js, ExcelJS et html5-qrcode.",
-                [], { video: { src: "Videos/stocksync.mp4", poster: "Videos/stocksync.jpg", cap: "Démo : inventaire, scanner, factures et rapports" } }) +
+                [], { video: { src: "Videos/stocksync.mp4", poster: "Videos/stocksync.jpg", cap: "Démo vidéo" } }) +
             '</div>'
     },
     {
@@ -1771,7 +1768,7 @@ const MOMENTS = {
         { kw: "Tier List", sub: "Glisser-déposer · Flexbox", img: "Images/TierList.png" },
         { kw: "GSB Ordonnances", sub: "C# · WinForms · MySQL", img: "Videos/ordonnances.jpg" },
         { kw: "GSB AppliFrais", sub: "React · Express · MongoDB", img: "Videos/applifrais.jpg" },
-        { kw: "BrickFinder", sub: "API REST · IA de vision", img: "Videos/brickfinder.jpg" },
+        { kw: "BrickFinder", sub: "API REST · IA de vision", img: "Images/projets/brickfinder.jpg" },
         { tag: "Alternance", kw: "Everial", sub: "Migration et écrans Xbound" },
         { tag: "Projet perso", kw: "StockSync Pro", sub: "PWA de gestion de stocks, hors ligne", img: "Videos/stocksync.jpg" }
     ],

@@ -18,13 +18,13 @@
         { name: "GSB Ordonnances", tag: "C# · WinForms · MySQL", stack: "Application de bureau pour médecins", desc: "Connexion RPPS, gestion des patients et rédaction d'ordonnances.",
           img: "Images/projets/ordonnances.png", pos: "45% 50%", video: "Videos/ordonnances.mp4", font: "bebas", kick: "GSB", title: "Ordonnances" },
         { name: "BrickFinder", tag: "API REST · IA de vision", stack: "Photo de briques → modèles constructibles", desc: "Une IA de vision fait l'inventaire, l'API calcule ce qui est constructible.",
-          img: null, video: "Videos/brickfinder.mp4", font: "anton", title: "Brick<br>Finder" },
+          img: null, font: "anton", title: "Brick<br>Finder" },
         { name: "Kahoot", tag: "C# · POO", stack: "Application de quiz", desc: "Créer des questions, cocher la bonne réponse, puis jouer et marquer des points.",
-          img: "Images/projets/kahoot.png", pos: "50% 60%", video: "Videos/kahoot.mp4", font: "archivo" },
+          img: "Images/projets/kahoot.png", pos: "50% 60%", font: "archivo" },
         { name: "Tier List", tag: "JavaScript · Drag & drop", stack: "Générateur de classement", desc: "Ajouter des images puis les classer par glisser-déposer dans les rangs.",
-          img: "Images/projets/tierlist.png", pos: "50% 15%", video: "Videos/tierlist.mp4", font: "anton metal" },
+          img: "Images/projets/tierlist.png", pos: "50% 15%", font: "anton metal" },
         { name: "Kuzco", tag: "HTML · CSS · JS", stack: "Filtre interactif façon Snapchat", desc: "Des éléments de lama se superposent dynamiquement à l'image.",
-          img: "Images/projets/kuzco.jpg", pos: "50% 30%", video: "Videos/kuzco.mp4", font: "playfair" }
+          img: "Images/projets/kuzco.jpg", pos: "50% 30%", font: "playfair" }
     ];
     const N = PROJECTS.length;
     const BRICK = '<b>POST</b> /api/inventaire\n{ "type": "Brick 2 x 4", "quantite": 6 }\n<b>GET</b>  /api/test-faisabilite  → 72 %';
@@ -41,7 +41,7 @@
                     '<span class="pc-num">' + pad(i + 1) + ' / ' + pad(N) + '</span>' +
                     '<div class="pc-title f-' + p.font.split(" ")[0] + (p.font.indexOf("metal") > -1 ? ' metal' : '') + '">' +
                         (p.kick ? '<span class="pc-kick">' + p.kick + '</span>' : '') + (p.title || p.name) + '</div>' +
-                    '<span class="pc-play">' + icon("play", 30) + '</span>' +
+                    (p.video ? '<span class="pc-play">' + icon("play", 30) + '</span>' : '') +
                 '</div>' +
                 '<div class="pc-shade"></div>' +
             '</div>'
@@ -131,9 +131,9 @@
             '<p class="pc-stack">' + p.stack + '</p>' +
             '<p class="pc-desc">' + p.desc + '</p>' +
             '<div class="pc-actions">' +
-                '<button class="pc-btn" data-pc-video="' + k + '">' + icon("play", 18) + 'Voir la vidéo</button>' +
+                (p.video ? '<button class="pc-btn" data-pc-video="' + k + '">' + icon("play", 18) + 'Voir la vidéo</button>' : '') +
                 (p.live ? '<a class="pc-btn ghost" href="' + p.live + '" target="_blank" rel="noopener">' + icon("external", 16) + 'Tester en direct</a>' : '') +
-                '<button class="pc-btn ghost" data-pc-details="' + k + '">' + icon("info", 16) + 'Détails</button>' +
+                '<button class="pc-btn' + (p.video ? ' ghost' : '') + '" data-pc-details="' + k + '">' + icon("info", 16) + 'Détails</button>' +
             '</div>';
         st.caption.classList.remove("swap"); void st.caption.offsetWidth; st.caption.classList.add("swap");
     }
@@ -190,7 +190,7 @@
                 const card = dr.card; // (avec la capture du pointeur, e.target est la scène)
                 if (!card) return;
                 const i = +card.dataset.i;
-                if (Math.round(st.c) === i) openVideo(i); else goTo(i);
+                if (Math.round(st.c) === i) openCenter(i); else goTo(i);
             }
         };
         stage.addEventListener("pointerup", end);
@@ -223,7 +223,7 @@
         if (e.key === "ArrowRight" || e.key === "ArrowLeft") touched();
         if (e.key === "ArrowRight") { e.preventDefault(); goTo(Math.round(st.target) + 1); }
         else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(Math.round(st.target) - 1); }
-        else if (e.key === "Enter" && e.target === document.body) { openVideo(Math.round(st.target)); }
+        else if (e.key === "Enter" && e.target === document.body) { openCenter(Math.round(st.target)); }
     });
 
     /* ---------- Vidéo en grand ---------- */
@@ -245,6 +245,8 @@
         modal.classList.add("open");
         mv.play().catch(function () {});
     }
+    // Carte centrale : la vidéo si le projet en a une, sinon ses détails
+    function openCenter(i) { if (PROJECTS[i].video) openVideo(i); else openDetails(i); }
     function closeVideo() { modal.classList.remove("open"); mv.pause(); mv.removeAttribute("src"); mv.load(); }
     modal.addEventListener("click", function (e) { if (e.target === modal || e.target.closest(".pc-modal-close")) closeVideo(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeVideo(); });
