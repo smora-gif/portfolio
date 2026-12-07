@@ -287,7 +287,7 @@ const TRACKS = [
         content: `
             <p><strong>Aperçu du document</strong></p>
             <img class="doc-preview" src="Images/tableau-e5.png" alt="Aperçu Tableau de Synthèse">
-            ${pdfLink("Images/MORA Sebastian - E5---------.pdf")}`
+            ${pdfLink("Images/MORA Sebastian - Tableau de synthese.pdf")}`
     },
     {
         id: 7, title: "CV", sub: "Mon Curriculum Vitae", duration: "1:45",
@@ -664,7 +664,7 @@ function footerHTML() {
     return '<footer class="page-foot">' +
         '<div class="foot-cols">' +
             '<div><h4>Portfolio</h4><a href="#/album" data-route="album">L\'album</a><a href="#/artist" data-route="artist">L\'artiste</a><a href="#/search" data-route="search">Rechercher</a><a href="#/lyrics" data-route="lyrics">Temps forts</a><a href="#" data-intro>Revoir l\'intro</a></div>' +
-            '<div><h4>Documents</h4><a href="Images/Mon_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a><a href="Images/MORA Sebastian - E5---------.pdf" target="_blank" rel="noopener">Tableau de synthèse E5 (PDF)</a></div>' +
+            '<div><h4>Documents</h4><a href="Images/Mon_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a><a href="Images/MORA Sebastian - Tableau de synthese.pdf" target="_blank" rel="noopener">Tableau de synthèse E5 (PDF)</a></div>' +
             '<div><h4>Raccourcis</h4><span><kbd>Espace</kbd> Lecture / pause</span><span><kbd>Ctrl</kbd> + <kbd>→</kbd> Suivant</span><span><kbd>/</kbd> Rechercher</span><span><kbd>L</kbd> Liker le titre</span><span><kbd>M</kbd> Couper le son</span></div>' +
         '</div>' +
         '<p class="foot-copy">© ' + ALBUM.year + ' Sebastian Mora — Portfolio BTS SIO SLAM</p>' +
@@ -1194,7 +1194,7 @@ function pageMenuItems(ctx) {
         { label: "Accéder à l'artiste", icon: "user", run: () => go("artist") },
         "-",
         { label: "Télécharger le CV (PDF)", icon: "download", href: "Images/Mon_CV.pdf" },
-        { label: "Tableau de synthèse E5 (PDF)", icon: "download", href: "Images/MORA Sebastian - E5---------.pdf" },
+        { label: "Tableau de synthèse E5 (PDF)", icon: "download", href: "Images/MORA Sebastian - Tableau de synthese.pdf" },
         "-",
         { label: "Copier le lien", icon: "link", run: () => copyLink("#/" + ctx, ctx === "artist" ? ARTIST.name : ALBUM.title) }
     ];
