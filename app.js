@@ -262,19 +262,40 @@ const TRACKS = [
         content: `
             <article class="veille">
                 <span class="veille-tag">Sujet N°1</span>
+                <h4>Le casse crypto de 2026 : 6,3 milliards volés à Binance</h4>
+                <p>Le 29 octobre 2026, des pirates que le FBI relie à la Corée du Nord ont vidé les portefeuilles de Binance sur onze blockchains : 6,3 milliards de dollars dérobés, le plus gros vol financier de l'histoire. L'attaque n'a pas exploité une faille de la blockchain : des ingénieurs avaient installé un logiciel de programmation infecté, puis un cadre a téléchargé un faux exercice technique envoyé dans le cadre d'une offre d'emploi fictive.</p>
+                <p><strong>Pourquoi c'est important :</strong> la cible, ce sont les développeurs et leur poste de travail. En tant qu'étudiant qui passe lui-même des tests techniques, je me sens directement concerné : vérifier la provenance de chaque outil et de chaque dépendance, ne jamais exécuter du code reçu d'un inconnu et limiter les droits de chacun (principe du moindre privilège) deviennent des réflexes indispensables. C'est la suite logique de la campagne TrapDoor : l'environnement du développeur est devenu une porte d'entrée.</p>
+                ${extLink("https://www.financialexpress.com/opinion/the-great-crypto-heist-of-2026/4406915/")}
+            </article>
+            <article class="veille">
+                <span class="veille-tag">Sujet N°2</span>
+                <h4>Patch Tuesday de décembre 2026 : 1 329 failles corrigées par Microsoft</h4>
+                <p>En un seul mois, Microsoft a corrigé 1 329 vulnérabilités, dont deux déjà exploitées par des attaquants (dans Azure API Management et Exchange Server) et une faille critique de .NET Framework, notée 9,8 sur 10, qui permet d'exécuter du code à distance sur un serveur IIS avec une seule requête HTTP. Sur l'année 2026, le total atteint 6 861 failles, soit plus de 439 % de plus qu'en 2025.</p>
+                <p><strong>Pourquoi c'est important :</strong> la maintenance et les mises à jour font partie de mon quotidien en alternance. Avec un tel volume, on ne peut pas tout corriger d'un coup : il faut prioriser (d'abord les failles exploitées et les plus critiques), tester, puis déployer sans interrompre le service. L'article montre aussi le risque de dépendre d'un seul éditeur pour des services essentiels, et que l'IA, qui a aidé à découvrir la faille de .NET, accélère la découverte des vulnérabilités.</p>
+                ${extLink("https://cyberscoop.com/microsoft-december-2026-patch-tuesday-1329-vulnerabilities/")}
+            </article>
+            <article class="veille">
+                <span class="veille-tag">Sujet N°3</span>
+                <h4>Anthropic entre en bourse : la plus grosse IPO de l'histoire</h4>
+                <p>Le 19 novembre 2026, Anthropic, l'éditeur de l'IA Claude, a fait ses débuts au Nasdaq : l'action, fixée à 83 dollars, a ouvert à 111,50 dollars. L'opération a levé environ 81,3 milliards de dollars, plus que SpaceX en juin, pour une valorisation proche de 1 500 milliards. Les documents publiés montrent 33,2 milliards de dollars de chiffre d'affaires sur neuf mois, mais aussi près de 900 milliards d'engagements, surtout en puissance de calcul.</p>
+                <p><strong>Pourquoi c'est important :</strong> c'est la suite concrète de mon sujet sur l'introduction en bourse des géants de l'IA. Les assistants que les développeurs utilisent chaque jour appartiennent désormais à des entreprises cotées, sous la pression de la rentabilité : prix, conditions d'utilisation et choix techniques vont évoluer, et les entreprises devront l'anticiper dans leurs budgets et leur gouvernance de l'IA.</p>
+                ${extLink("https://www.foxbusiness.com/markets/anthropic-begins-trading-nasdaq-record-breaking-ipo")}
+            </article>
+            <article class="veille">
+                <span class="veille-tag">Sujet N°4</span>
                 <h4>L'introduction en bourse des géants de l'IA</h4>
                 <p>Le passage d'une ère d'expérimentation quasi-scientifique à celle d'une logique de marché traditionnelle dictée par Wall Street. Selon moi, l'introduction en bourse d'OpenAI et d'Anthropic représente un double défi pour les directions informatiques (DSI). D'un côté, la pression des actionnaires va inévitablement rationaliser l'offre à travers des hausses de prix et des modèles contractuels plus rigides. De l'autre, cette maturité forcée offre une opportunité majeure : elle va pousser les entreprises à structurer leur gouvernance de l'IA.</p>
                 ${extLink("https://www.lemondeinformatique.fr/actualites/lire-les-ipo-d-openai-et-anthropic-une-mauvaise-nouvelle-pour-les-budgets-it-100414.html")}
             </article>
             <article class="veille">
-                <span class="veille-tag">Sujet N°2</span>
+                <span class="veille-tag">Sujet N°5</span>
                 <h4>Campagne TrapDoor et sécurité de la Supply Chain</h4>
                 <p>La campagne TrapDoor illustre une évolution inquiétante et majeure des attaques sur la supply chain (chaîne d'approvisionnement logicielle). Ce que je trouve particulièrement marquant, c'est que les cybercriminels ne se contentent plus de dissimuler du code malveillant ; ils conçoivent désormais une ingénierie sociale technique en manipulant les fichiers de configuration des assistants de codage IA.</p>
                 <p>En militarisant (ou en détournant) les outils mêmes censés améliorer la productivité des développeurs, les attaquants ouvrent un nouveau front de vulnérabilité. Cela montre à quel point la sécurité des environnements devient de plus en plus complexe à mesure que les technologies évoluent.</p>
                 ${extLink("https://www.cryptotimes.io/2026/05/25/trapdoor-malware-hits-npm-pypi-crates-io-steals-crypto-wallets-ssh-keys/")}
             </article>
             <article class="veille">
-                <span class="veille-tag">Sujet N°3</span>
+                <span class="veille-tag">Sujet N°6</span>
                 <h4>Fuite de données Capifrance &amp; Architecture Zero Trust</h4>
                 <p>Le piratage de Capifrance rappelle une réalité brutale en développement : la sécurité d'une plateforme est aussi forte que son maillon le plus faible. Ici, l'attaquant n'a pas exploité une faille de code complexe, mais a simplement usurpé un compte légitime.</p>
                 <p>En tant que développeur, cela renforce ma conviction que la protection des données ne s'arrête pas au chiffrement des bases de données. Nous devons impérativement intégrer des architectures "Zero Trust", généraliser l'authentification multifacteur (MFA) et mettre en place des systèmes de détection d'anomalies comportementales (comme le téléchargement anormal de fichiers JSON volumineux). La récurrence de ces attaques dans le secteur immobilier prouve que la sécurité doit être pensée dès la première ligne de code (Security by Design) et non comme une option secondaire.</p>
@@ -1811,9 +1832,9 @@ function recapHTML() {
             ri(0, "Ta veille techno", "r-kicker") +
             ri(150, "Les sujets qui t'ont fait réfléchir.", "r-mid") +
             '<div class="r-topics">' +
-                ri(400, "<span>N°1</span><strong>L'introduction en bourse des géants de l'IA</strong>") +
-                ri(650, "<span>N°2</span><strong>TrapDoor &amp; la sécurité de la supply chain</strong>") +
-                ri(900, "<span>N°3</span><strong>Capifrance &amp; l'architecture Zero Trust</strong>") +
+                ri(400, "<span>N°1</span><strong>Le casse crypto de 2026 : 6,3 milliards volés à Binance</strong>") +
+                ri(650, "<span>N°2</span><strong>Patch Tuesday : 1 329 failles corrigées par Microsoft</strong>") +
+                ri(900, "<span>N°3</span><strong>Anthropic entre en bourse, record historique</strong>") +
             "</div>" +
         "</section>",
         // 7. Résumé

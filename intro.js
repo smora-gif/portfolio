@@ -114,9 +114,9 @@
                     R(0, idx(5) + "En écoute", "p", "iv-kicker") +
                     R(100, "Ma veille<br>techno.", "h2", "iv-title") +
                     '<ol class="iv-tracks">' +
-                        R(250, '<span class="n">N°1</span><span><strong>L\'introduction en bourse des géants de l\'IA</strong><em>OpenAI, Anthropic et les budgets IT</em></span>', "li") +
-                        R(380, '<span class="n">N°2</span><span><strong>TrapDoor &amp; la supply chain</strong><em>quand les assistants de code deviennent une cible</em></span>', "li") +
-                        R(510, '<span class="n">N°3</span><span><strong>Capifrance &amp; le Zero Trust</strong><em>Security by Design dès la première ligne</em></span>', "li") +
+                        R(250, '<span class="n">N°1</span><span><strong>Le casse crypto de 2026</strong><em>6,3 milliards volés à Binance via ses développeurs</em></span>', "li") +
+                        R(380, '<span class="n">N°2</span><span><strong>Patch Tuesday de décembre</strong><em>1 329 failles corrigées par Microsoft</em></span>', "li") +
+                        R(510, '<span class="n">N°3</span><span><strong>Anthropic entre en bourse</strong><em>la plus grosse IPO de l\'histoire</em></span>', "li") +
                     "</ol>" +
                 "</div>" +
             "</div></section>",
