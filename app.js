@@ -625,20 +625,11 @@ const VIEWS = {
                 '<h2>Lancez un titre pour voir ses temps forts</h2><p>Chaque section du portfolio a ses mots-clés, chiffres et images, synchronisés avec la lecture.</p>' +
                 '<button class="white-btn" data-open-track="1">Lancer PORTFOLIO</button></div></div>';
         }
-        const moments = momentsFor(t);
-        // Temps égal pour chaque moment (après 2 s d'intro, jusqu'à 4 s de la fin)
-        const dur = toSec(t.duration), usable = Math.max(10, dur - 6);
-        state.lyr = { id: t.id, starts: moments.map((m, i) => 2 + (i * usable) / moments.length), idx: -1 };
+        // Le texte complet de la section, affiché d'un bloc (pas de défilement phrase par phrase)
+        state.lyr = null;
         return '<div class="page lyrics">' +
             '<div class="ly-head"><img src="' + t.art + '" alt=""><div><span>Temps forts</span><strong>' + t.title + '</strong><em>' + ARTIST.name + '</em></div></div>' +
-            '<div class="ly-lines mo-list">' + moments.map((m, i) =>
-                '<div class="ly-line mo' + (m.img ? ' has-img' : m.num != null ? ' has-num' : '') + '" data-i="' + i + '" role="button" tabindex="0">' +
-                    momentVisual(m) +
-                    '<span class="mo-text">' + (m.tag ? '<span class="mo-tag">' + m.tag + '</span>' : '') +
-                        '<strong class="mo-kw">' + m.kw + '</strong>' + (m.sub ? '<span class="mo-sub">' + m.sub + '</span>' : '') + '</span>' +
-                '</div>'
-            ).join("") + '</div>' +
-            '<p class="ly-credit">Cliquez sur un temps fort pour y accéder</p>' +
+            '<div class="rich ly-full rich-enter">' + t.content + '</div>' +
         '</div>';
     },
 
@@ -797,7 +788,7 @@ function render() {
         case "projets": main.style.setProperty("--view-color", "#1C2530"); if (window.ProjectsCarousel) ProjectsCarousel.mount(); break;
         case "liked": main.style.setProperty("--view-color", "hsl(250 55% 38%)"); break;
         case "search": main.style.setProperty("--view-color", "#121212"); renderSearchResults(); break;
-        case "lyrics": { const lt = byId(state.currentId); setAccent(lt ? lt.art : ALBUM.cover, lt ? lt.color : ALBUM.color); if (window.ProjectsCarousel && document.getElementById("pc-stage")) ProjectsCarousel.mount(); updateLyrics(); break; }
+        case "lyrics": { const lt = byId(state.currentId); setAccent(lt ? lt.art : ALBUM.cover, lt ? lt.color : ALBUM.color); if (window.ProjectsCarousel && document.getElementById("pc-stage")) ProjectsCarousel.mount(); const full = $(".ly-full", view); if (full) animateCounts(full); updateLyrics(); break; }
         default: main.style.setProperty("--view-color", "#222");
     }
     if (route === "search") setTimeout(() => $("#search-input").focus(), 50);
@@ -1735,145 +1726,23 @@ function drawViz(data, ts) {
 --------------------------------------------------------------------- */
 let userScrollTs = 0;
 
-/* ---------- Temps forts : mots-clés, chiffres et images synchronisés ----------
-   Chaque élément : { kw: mot-clé, sub: détail, num + unit: grand chiffre animé,
-   img: image, tag: petite étiquette }. Ils défilent pendant la lecture du titre. */
-const MOMENTS = {
-    1: [
-        { kw: "Sebastian Mora", sub: "Futur développeur d'applications", img: "Images/PhotoArtist.jpeg" },
-        { num: 24, unit: "ans", kw: "Étudiant", sub: "Nexa Digital School" },
-        { tag: "Étape 1", kw: "Bac SES", sub: "Option Mathématiques" },
-        { num: 2, unit: "ans", kw: "Psychologie", sub: "Rigueur, analyse, sens de l'UX" },
-        { tag: "Le virage", kw: "Réorientation", sub: "Vers le développement d'applications" },
-        { tag: "Aujourd'hui", kw: "BTS SIO SLAM", sub: "Solutions logicielles et applications métiers" },
-        { tag: "Objectif", kw: "Des outils concrets", sub: "Résoudre des problèmes complexes" }
-    ],
-    2: [
-        { kw: "Everial", sub: "Gestion documentaire, archivage, dématérialisation", img: "Images/entreprise.png" },
-        { num: 51, unit: "M€", kw: "Chiffre d'affaires" },
-        { num: 600, kw: "Collaborateurs" },
-        { num: 12, kw: "Sites en France", sub: "+ 4 filiales : Canada, Suisse, Maurice, Monaco" },
-        { tag: "Technologies", kw: "OCR · LAD · RAD", sub: "Extraction automatique des données" },
-        { tag: "Logiciels maison", kw: "Wizidee & Enoxa", sub: "Capture intelligente et GED" },
-        { tag: "Mon rôle", kw: "Technicien d'exploitation", sub: "Supervision, debugging, maintenance corrective" }
-    ],
-    3: [
-        { kw: "Ma stack", sub: "Langages, outils et méthodes", img: "Images/ImageCompetences.png" },
-        { num: SKILLS.length, kw: "Technologies", sub: "C#, JavaScript, HTML / CSS, MySQL…" },
-        { tag: "Langages", kw: "C# · JavaScript", sub: "POO, interfaces, web dynamique" },
-        { tag: "Au quotidien", kw: "Git · Linux · VS Code", sub: "Et N8N pour automatiser" },
-        { num: BTS_BLOCKS.length, kw: "Blocs du BTS SIO", sub: "Mis en pratique chez Everial et en projets" },
-        { tag: "Featuring", kw: "Psychologie", sub: "Analyse, rigueur, compréhension de l'utilisateur" }
-    ],
-    4: [
-        { num: 9, kw: "Projets", sub: "École, alternance, TP et projets personnels" },
-        { tag: "En ligne", kw: "Expostar", sub: "Planificateur d'expositions en 3D", img: "Videos/expostar.jpg" },
-        { kw: "Kuzco", sub: "Filtre lama · HTML, CSS, JS", img: "Images/KUZCO.png" },
-        { kw: "Kahoot", sub: "Quiz · C# et POO", img: "Images/Kahoot.png" },
-        { kw: "Tier List", sub: "Glisser-déposer · Flexbox", img: "Images/TierList.png" },
-        { kw: "GSB Ordonnances", sub: "C# · WinForms · MySQL", img: "Videos/ordonnances.jpg" },
-        { kw: "GSB AppliFrais", sub: "React · Express · MongoDB", img: "Videos/applifrais.jpg" },
-        { kw: "BrickFinder", sub: "API REST · IA de vision", img: "Images/projets/brickfinder.jpg" },
-        { tag: "Alternance", kw: "Everial", sub: "Migration et écrans Xbound" },
-        { tag: "Projet perso", kw: "StockSync Pro", sub: "PWA de gestion de stocks, hors ligne", img: "Videos/stocksync.jpg" }
-    ],
-    5: [
-        { kw: "Veille techno", sub: "Ce qui bouge dans l'informatique", img: "Images/blockchain.png" },
-        { num: 3, kw: "Sujets suivis", sub: "IA, cybersécurité, données" },
-        { tag: "N°1", kw: "IPO de l'IA", sub: "OpenAI, Anthropic et les budgets IT" },
-        { tag: "N°2", kw: "TrapDoor", sub: "Attaque de la supply chain logicielle" },
-        { tag: "N°3", kw: "Zero Trust", sub: "Fuite Capifrance : la sécurité dès la conception" }
-    ],
-    6: [
-        { kw: "Tableau de synthèse", sub: "Épreuve E5 du BTS SIO", img: "Images/tableau-e5.png" },
-        { tag: "Contenu", kw: "Réalisations pro", sub: "Toutes mes situations au même endroit" },
-        { tag: "Format", kw: "PDF", sub: "À ouvrir depuis cette section" }
-    ],
-    7: [
-        { kw: "Mon CV", sub: "Parcours, compétences, expériences", img: "Images/ImageCV.png" },
-        { tag: "Formation", kw: "BTS SIO SLAM", sub: "Nexa Digital School" },
-        { tag: "Alternance", kw: "Everial", sub: "Technicien d'exploitation" },
-        { tag: "Format", kw: "PDF", sub: "À télécharger" }
-    ]
-};
-
-function momentsFor(t) {
-    return MOMENTS[t.id] || lyricLines(t).map((l) => ({ kw: l }));
-}
-
-function momentVisual(m) {
-    if (m.img) return '<img class="mo-img" src="' + m.img + '" alt="" loading="lazy" onerror="this.remove()">';
-    if (m.num != null) return '<span class="mo-num"><b data-count="' + m.num + '">' + m.num + '</b>' + (m.unit ? '<small>' + m.unit + '</small>' : '') + '</span>';
-    return '';
-}
-
-function lyricLines(t) {
-    const raw = t.content
-        .replace(/<(br|\/p|\/li|\/h4|\/div|\/figcaption|\/button)[^>]*>/gi, "\n")
-        .replace(/<[^>]+>/g, " ")
-        .replace(/&amp;/g, "&")
-        .replace(/&nbsp;/g, " ");
-    const out = [];
-    function chunk(s) {
-        s = s.trim();
-        if (!s) return;
-        if (s.length <= 110) { out.push(s); return; }
-        const mid = s.length / 2;
-        let best = -1;
-        s.replace(/, | : | ; | \(/g, function (m, idx) {
-            if (best < 0 || Math.abs(idx - mid) < Math.abs(best - mid)) best = idx;
-            return m;
-        });
-        if (best < 25) { out.push(s); return; }
-        const cut = s.charAt(best) === "," ? best + 1 : best;
-        chunk(s.slice(0, cut));
-        chunk(s.slice(cut));
-    }
-    raw.split("\n").forEach(function (block) {
-        block = block.replace(/\s+/g, " ").trim();
-        if (!block || /^(LIRE L'ARTICLE|OUVRIR LE DOCUMENT)/.test(block)) return;
-        block.split(/(?<=[.!?;])\s+/).forEach(chunk);
-    });
-    return out;
-}
-
-function lyricStarts(lines, dur) {
-    const weights = lines.map((l) => l.length + 25);
-    const total = weights.reduce((a, b) => a + b, 0);
-    const usable = Math.max(10, dur - 4);
-    let acc = 2;
-    return weights.map(function (w) { const s = acc; acc += (w / total) * usable; return s; });
-}
-
+// Seul le carrousel de PROJETS suit encore la lecture ; les autres « Temps forts » affichent le texte complet
 function updateLyrics() {
-    if (state.route !== "lyrics" || !state.lyr || state.lyr.id !== state.currentId) return;
+    if (state.route !== "lyrics" || !state.lyr || !state.lyr.carousel || state.lyr.id !== state.currentId) return;
     const st = state.lyr.starts;
     let idx = -1;
     for (let i = 0; i < st.length; i++) if (state.elapsed >= st[i]) idx = i;
     if (idx === state.lyr.idx) return;
     state.lyr.idx = idx;
-    if (state.lyr.carousel) { if (idx >= 0 && window.ProjectsCarousel) ProjectsCarousel.follow(idx); return; }
-    $$(".ly-line", view).forEach(function (l, i) {
-        l.classList.toggle("active", i === idx);
-        l.classList.toggle("past", i < idx);
-    });
-    const el = $('.ly-line[data-i="' + idx + '"]', view);
-    if (el) animateCounts(el); // le grand chiffre compte jusqu'à sa valeur
-    if (el && Date.now() - userScrollTs > 2500) {
-        main.scrollTo({ top: Math.max(0, el.offsetTop - main.clientHeight * 0.35), behavior: "smooth" });
-    }
+    if (idx >= 0 && window.ProjectsCarousel) ProjectsCarousel.follow(idx);
 }
 
 function fillLyricsPreview(t) {
     const card = $("#np-lyrics");
     card.style.setProperty("--ly", t.color);
     extractColor(t.art, t.color).then((c) => card.style.setProperty("--ly", c));
-    $("#np-lyrics-lines").innerHTML = '<div class="mo-mini">' + momentsFor(t).slice(0, 4).map(function (m) {
-        const lead = m.num != null ? '<b>' + m.num + (m.unit ? ' ' + m.unit : '') + '</b>'
-            : m.img ? '<img src="' + m.img + '" alt="" loading="lazy" onerror="this.remove()">'
-            : '<b class="dot"></b>';
-        return '<div class="mo-mini-item">' + lead + '<span><strong>' + m.kw + '</strong>' + (m.sub ? '<em>' + m.sub + '</em>' : '') + '</span></div>';
-    }).join("") + '</div>';
+    // Aperçu : le début du texte complet affiché dans « Temps forts »
+    $("#np-lyrics-lines").innerHTML = '<div class="rich ly-full ly-mini" aria-hidden="true">' + t.content + '</div>';
 }
 
 /* ---------------------------------------------------------------------
@@ -2139,15 +2008,6 @@ function onActivate(e) {
 
     if (t.closest("[data-recap]")) { e.preventDefault(); openRecap(); return; }
 
-    const ly = t.closest(".ly-line");
-    if (ly && state.lyr) {
-        state.elapsed = state.lyr.starts[parseInt(ly.dataset.i, 10)] + 0.01;
-        userScrollTs = 0;
-        if (!state.playing) togglePlay();
-        renderProgress(true);
-        updateLyrics();
-        return;
-    }
 
     if (t.closest(".lightbox")) { closeLightbox(); return; }
 
