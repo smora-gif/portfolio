@@ -1,8 +1,10 @@
 /* =====================================================================
-   INTRO — expérience plein écran pilotée par le scroll
-   Se superpose à l'app au premier chargement (une fois par session).
+   OUTRO — expérience plein écran pilotée par le scroll
+   S'affiche à la fin de l'album (ou depuis « Outro » / « Voir l'outro »).
+   Au chargement de la page, l'écran d'ouverture « Lecture en cours » joue
+   l'animation du vinyle puis dévoile l'app (voir boot()).
    Utilise les données et fonctions globales d'app.js (TRACKS, ARTIST, ALBUM,
-   icon, fmt, toSec, go, selectTrack, playCtx, state).
+   icon, fmt, toSec, go, selectTrack, state).
    ===================================================================== */
 (function () {
     "use strict";
@@ -13,13 +15,13 @@
     /* ---------- Scènes : couleur de fond, étiquette du vinyle, position du vinyle ---------- */
     // x / y en % de la fenêtre (depuis le centre), s = échelle, o = opacité
     const SCENES = [
-        { key: "hero",    name: "INTRO",          color: "#3b2a6b", label: ALBUM.cover,     desk: { x: 24, y: 10, s: 1.0, o: 1 },   mob: { x: 0, y: 14, s: 0.95, o: 0.9 } },
+        { key: "hero",    name: "OUTRO",          color: "#3b2a6b", label: ALBUM.cover,     desk: { x: 24, y: 10, s: 1.0, o: 1 },   mob: { x: 0, y: 14, s: 0.95, o: 0.9 } },
         { key: "parcours",name: "PARCOURS",       color: t(1).color, label: t(1).art,       desk: { x: -25, y: 0, s: 0.82, o: 1 },  mob: { x: 22, y: -30, s: 0.5, o: 0.55 } },
         { key: "stack",   name: "COMPÉTENCES",    color: t(3).color, label: t(3).art,       desk: { x: 0, y: 0, s: 0.62, o: 1 },    mob: { x: 0, y: 0, s: 0.75, o: 0.6 } },
         { key: "top",     name: "PROJETS",        color: t(4).color, label: t(4).art,       desk: { x: 33, y: -22, s: 0.42, o: 1 }, mob: { x: 30, y: -36, s: 0.38, o: 0.6 } },
         { key: "everial", name: "ENTREPRISE",     color: t(2).color, label: t(2).art,       desk: { x: -27, y: 4, s: 0.8, o: 1 },   mob: { x: -24, y: -30, s: 0.5, o: 0.55 } },
         { key: "veille",  name: "VEILLE TECHNO",  color: t(5).color, label: t(5).art,       desk: { x: 28, y: 2, s: 0.72, o: 1 },   mob: { x: 24, y: -32, s: 0.48, o: 0.55 } },
-        { key: "end",     name: "À SUIVRE",       color: "#141414",  label: ALBUM.cover,     desk: { x: 0, y: -27, s: 0.55, o: 1 },  mob: { x: 0, y: -26, s: 0.6, o: 1 } }
+        { key: "end",     name: "MERCI",          color: "#141414",  label: ALBUM.cover,     desk: { x: 0, y: -27, s: 0.55, o: 1 },  mob: { x: 0, y: -26, s: 0.6, o: 1 } }
     ];
 
     const pad = (n) => String(n).padStart(2, "0");
@@ -41,13 +43,13 @@
         return [
             // 0 — HERO
             '<section class="iv-sec iv-hero" data-scene="0"><div class="iv-pin">' +
-                R(0, "Portfolio · Premier album · " + ALBUM.year, "p", "iv-kicker") +
+                R(0, "Outro · " + ALBUM.title + " · " + ALBUM.year, "p", "iv-kicker") +
                 '<h1 class="iv-giant" aria-label="' + ARTIST.name + '">' +
                     '<span class="iv-line" data-shift="-1">SEBASTIAN</span>' +
                     '<span class="iv-line outline" data-shift="1">MORA</span>' +
                 "</h1>" +
                 R(250, "Développeur d'applications · BTS SIO SLAM · Alternant chez Everial", "p", "iv-lead") +
-                R(500, '<span class="iv-mouse"><i></i></span>Faites défiler pour lancer l\'album', "p", "iv-cue") +
+                R(500, '<span class="iv-mouse"><i></i></span>Faites défiler pour revivre l\'album', "p", "iv-cue") +
             "</div></section>",
 
             // 1 — PARCOURS
@@ -122,10 +124,10 @@
             // 6 — FIN
             '<section class="iv-sec iv-end" data-scene="6"><div class="iv-pin">' +
                 '<div class="iv-center">' +
-                    R(0, "La suite de l'album", "p", "iv-kicker") +
-                    '<h2 class="iv-giant small"><span class="iv-line" data-shift="-1">À SUIVRE</span></h2>' +
-                    R(200, "Toutes les sections, les documents et les détails vous attendent dans l'album complet.", "p", "iv-lead") +
-                    R(350, '<button class="iv-btn" data-intro-enter>' + icon("play", 20) + "Écouter l'album</button>" +
+                    R(0, "Fin de l'album", "p", "iv-kicker") +
+                    '<h2 class="iv-giant small"><span class="iv-line" data-shift="-1">MERCI</span></h2>' +
+                    R(200, "Merci de votre écoute ! Les sections, les documents et les détails restent disponibles dans l'album.", "p", "iv-lead") +
+                    R(350, '<button class="iv-btn" data-intro-enter>' + icon("play", 20) + "Réécouter l'album</button>" +
                         '<a class="iv-btn ghost" href="Images/Mon_CV.pdf" target="_blank" rel="noopener">' + icon("download", 18) + "Mon CV</a>", "div", "iv-actions") +
                 "</div>" +
             "</div></section>"
@@ -137,7 +139,7 @@
             '<div class="iv-vinyl" aria-hidden="true"><div class="iv-disc"><span class="iv-label"><img alt=""></span><i class="iv-hole"></i></div></div>' +
             '<header class="iv-top">' +
                 '<span class="iv-brand"><img src="' + ALBUM.cover + '" alt=""><span>' + ARTIST.name + "</span></span>" +
-                '<button class="iv-skip" data-intro-enter>Passer l\'intro ' + icon("chevRight", 18) + "</button>" +
+                '<button class="iv-skip" data-intro-enter>Fermer ' + icon("close", 18) + "</button>" +
             "</header>" +
             '<div class="iv-scroll" tabindex="-1">' + sectionsHTML() + "</div>" +
             '<footer class="iv-np">' +
@@ -164,7 +166,7 @@
         root.className = "intro";
         root.id = "intro";
         root.setAttribute("role", "dialog");
-        root.setAttribute("aria-label", "Introduction du portfolio");
+        root.setAttribute("aria-label", "Outro du portfolio");
         root.innerHTML = shellHTML();
         document.body.appendChild(root);
 
@@ -300,7 +302,7 @@
         schedule();
     }
 
-    /* ---------- Transition de sortie : le vinyle « remplit » l'écran puis dévoile l'app ---------- */
+    /* ---------- « Réécouter l'album » : le vinyle « remplit » l'écran puis dévoile l'app ---------- */
     let trans = null, transTimers = [];
 
     function buildTransition() {
@@ -327,11 +329,11 @@
             document.body.classList.remove("intro-open");
             if (play) {
                 go("album");
-                if (!state.playing) playCtx("album");
+                selectTrack(1, "album");
             }
         };
 
-        if (reduceMotion) {
+        if (reduceMotion || !play) {
             root.classList.add("leaving");
             setTimeout(finish, 600);
             return;
@@ -364,7 +366,7 @@
         }, 2300));
     }
 
-    // Relancer l'intro depuis l'app (bibliothèque, pied de page…)
+    // Ouvrir l'outro depuis l'app (bibliothèque, pied de page…)
     document.addEventListener("click", function (e) {
         const el = e.target.closest("[data-intro]");
         if (!el) return;
@@ -373,14 +375,34 @@
         show();
     }, true);
 
-    // Premier passage de la session : l'intro remplace l'écran de démarrage
-    let seen = false;
-    try { seen = sessionStorage.getItem("pf_intro") === "1"; sessionStorage.setItem("pf_intro", "1"); } catch (err) { /* ignore */ }
-    if (!seen && !/^#\/(?!home)./.test(location.hash)) {
-        const splash = document.getElementById("splash");
-        if (splash) splash.style.display = "none"; // app.js le retire lui-même ensuite
-        show();
-    }
+    /* ---------- Écran d'ouverture : à chaque chargement de la page ---------- */
+    function boot() {
+        const el = document.getElementById("boot");
+        const body = document.body;
+        if (!el) { body.classList.remove("booting"); return; }
+        if (reduceMotion) { body.classList.remove("booting"); el.remove(); return; }
 
-    window.Intro = { show: show, enter: enter };
+        let timer = 0, revealed = false;
+        const reveal = function () {               // l'app arrive par-dessous pendant que le rideau remonte
+            if (revealed) return;
+            revealed = true;
+            clearTimeout(timer);
+            document.removeEventListener("keydown", reveal);
+            body.classList.remove("booting");
+            body.classList.add("app-reveal");
+            el.classList.add("out");
+            setTimeout(function () { el.remove(); body.classList.remove("app-reveal"); }, 1100);
+        };
+
+        el.style.setProperty("--tc", SCENES[0].color);
+        requestAnimationFrame(function () {
+            requestAnimationFrame(function () { el.classList.add("on"); });
+        });
+        timer = setTimeout(reveal, 2000);
+        el.addEventListener("click", reveal);       // un clic ou une touche passe l'animation
+        document.addEventListener("keydown", reveal);
+    }
+    boot();
+
+    window.Outro = { show: show, enter: enter };
 })();

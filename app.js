@@ -663,7 +663,7 @@ function actionBar(ctx) {
 function footerHTML() {
     return '<footer class="page-foot">' +
         '<div class="foot-cols">' +
-            '<div><h4>Portfolio</h4><a href="#/album" data-route="album">L\'album</a><a href="#/artist" data-route="artist">L\'artiste</a><a href="#/search" data-route="search">Rechercher</a><a href="#/lyrics" data-route="lyrics">Temps forts</a><a href="#" data-intro>Revoir l\'intro</a></div>' +
+            '<div><h4>Portfolio</h4><a href="#/album" data-route="album">L\'album</a><a href="#/artist" data-route="artist">L\'artiste</a><a href="#/search" data-route="search">Rechercher</a><a href="#/lyrics" data-route="lyrics">Temps forts</a><a href="#" data-intro>Voir l\'outro</a></div>' +
             '<div><h4>Documents</h4><a href="Images/Mon_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a><a href="Images/MORA Sebastian - Tableau de synthese.pdf" target="_blank" rel="noopener">Tableau de synthèse E5 (PDF)</a></div>' +
             '<div><h4>Raccourcis</h4><span><kbd>Espace</kbd> Lecture / pause</span><span><kbd>Ctrl</kbd> + <kbd>→</kbd> Suivant</span><span><kbd>/</kbd> Rechercher</span><span><kbd>L</kbd> Liker le titre</span><span><kbd>M</kbd> Couper le son</span></div>' +
         '</div>' +
@@ -738,7 +738,8 @@ function libraryItems() {
     return [
         { type: "playlist", title: "Titres likés", meta: "Playlist • " + state.liked.size + " titre" + (state.liked.size > 1 ? "s" : ""), liked: true, route: "liked", ctx: "liked" },
         { type: "album", title: ALBUM.title, meta: "Album • " + ARTIST.name, img: ALBUM.cover, route: "album", ctx: "album" },
-        { type: "artist", title: ARTIST.name, meta: "Artiste", img: ARTIST.img, route: "artist", circle: true, ctx: "album" }
+        { type: "artist", title: ARTIST.name, meta: "Artiste", img: ARTIST.img, route: "artist", circle: true, ctx: "album" },
+        { type: "album", title: "Outro", meta: "Fin de l'album • " + ARTIST.name, intro: true }
     ];
 }
 
@@ -965,7 +966,11 @@ function togglePlay() {
 function next(auto) {
     if (state.repeat === 2 && auto) { state.elapsed = 0; return; }
     const n = nextId(auto);
-    if (n === null) { state.playing = false; state.elapsed = 0; sync(); renderProgress(true); return; }
+    if (n === null) {
+        state.playing = false; state.elapsed = 0; sync(); renderProgress(true);
+        if (state.queueName === "album" && window.Outro) window.Outro.show(); // fin de l'album : l'outro
+        return;
+    }
     selectTrack(n, state.queueName, { openPanel: state.npOpen });
 }
 
@@ -2296,16 +2301,6 @@ document.addEventListener("DOMContentLoaded", function () {
     ["wheel", "touchmove"].forEach((ev) => main.addEventListener(ev, () => { userScrollTs = Date.now(); }, { passive: true }));
     bindRecap();
 
-    // Écran de démarrage (une fois par session)
-    const splash = $("#splash");
-    let seen = false;
-    try { seen = sessionStorage.getItem("pf_splash") === "1"; sessionStorage.setItem("pf_splash", "1"); } catch (err) { /* ignore */ }
-    if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) splash.remove();
-    else {
-        setTimeout(() => splash.classList.add("hide"), 1300);
-        setTimeout(() => splash.remove(), 2100);
-        splash.addEventListener("click", () => splash.classList.add("hide"));
-    }
     if (window.ResizeObserver) new ResizeObserver(fitHeroTitle).observe(view);
 
     renderVolume();
