@@ -472,3 +472,68 @@
     }
     requestAnimationFrame(loop);
 })();
+
+/* =====================================================================
+   7. Indication pour le jury : une flèche montre le bouton qui lance le
+      portfolio, jusqu'au premier titre lancé.
+   ===================================================================== */
+(function () {
+    "use strict";
+
+    const body = document.body;
+    const mobile = window.matchMedia("(max-width: 820px)");
+    const touch = window.matchMedia("(hover: none)").matches;
+
+    const hint = document.createElement("div");
+    hint.className = "start-hint";
+    hint.setAttribute("aria-hidden", "true");
+    hint.innerHTML =
+        '<span class="sh-label">' + (touch ? "Appuyez" : "Cliquez") + ' ici pour lancer le portfolio</span>' +
+        '<svg class="sh-arrow" viewBox="0 0 24 24" width="34" height="34"><path d="M12 3v16m0 0-6.5-6.5M12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    body.appendChild(hint);
+
+    let target = null;
+    let done = false;
+    let obs = null;
+
+    function finish() {
+        done = true;
+        hint.classList.remove("on");
+        if (target) target.classList.remove("start-target");
+        if (obs) obs.disconnect();
+        window.removeEventListener("resize", place);
+        setTimeout(function () { hint.remove(); }, 500);
+    }
+
+    function place() {
+        if (done) return;
+        if (body.classList.contains("has-track")) { finish(); return; }
+
+        const t = document.querySelector(mobile.matches ? ".player .mobile-play" : ".player .pl-center .pl-play");
+        if (target && target !== t) target.classList.remove("start-target");
+        target = t;
+
+        const hidden = body.classList.contains("booting") || body.classList.contains("intro-open");
+        if (!t || hidden || !t.offsetParent) {
+            hint.classList.remove("on");
+            if (t) t.classList.remove("start-target");
+            return;
+        }
+
+        // la flèche pointe sur le bouton ; l'étiquette reste dans l'écran
+        const r = t.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const w = hint.offsetWidth;
+        const left = Math.min(Math.max(cx - w / 2, 12), window.innerWidth - w - 12);
+        hint.style.left = left + "px";
+        hint.style.top = (r.top - 8) + "px";
+        hint.style.setProperty("--ax", (cx - left) + "px");
+        t.classList.add("start-target");
+        hint.classList.add("on");
+    }
+
+    obs = new MutationObserver(place);
+    obs.observe(body, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("resize", place);
+    place();
+})();

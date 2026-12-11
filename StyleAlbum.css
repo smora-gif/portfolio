@@ -1028,6 +1028,39 @@ body:not(.has-track) #pl-like { visibility: hidden; }
 .pl-play:hover { transform: scale(1.07); }
 .pl-play:active { transform: scale(0.95); }
 .pl-play.xl { width: 64px; height: 64px; }
+
+/* Indication pour le jury : flèche vers le bouton qui lance le portfolio (extras.js) */
+.start-hint {
+    position: fixed; z-index: 80;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+    transform: translateY(-100%);
+    pointer-events: none;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.4s, visibility 0s 0.4s;
+}
+.start-hint.on { opacity: 1; visibility: visible; transition: opacity 0.5s 0.5s, visibility 0s; }
+.sh-label {
+    padding: 9px 16px; border-radius: 999px;
+    background: var(--green); color: #000;
+    font-size: 14px; font-weight: 800; white-space: nowrap;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.sh-arrow {
+    margin-left: calc(var(--ax, 50%) - 17px);
+    color: var(--green);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    animation: shBounce 1.1s ease-in-out infinite;
+}
+@keyframes shBounce { 50% { transform: translateY(7px); } }
+.pl-play.start-target { animation: shPulse 1.6s ease-out infinite; }
+@keyframes shPulse {
+    from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 75%, transparent); }
+    to { box-shadow: 0 0 0 14px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sh-arrow, .pl-play.start-target { animation: none; }
+    .pl-play.start-target { box-shadow: 0 0 0 4px var(--green); }
+}
 .pl-progress { display: flex; align-items: center; gap: 8px; width: 100%; }
 .time { font-size: 12px; color: var(--sub); min-width: 40px; font-variant-numeric: tabular-nums; }
 .pl-progress .time:first-child { text-align: right; }
@@ -1238,7 +1271,6 @@ body:not(.has-track) #pl-like { visibility: hidden; }
         transition: background 0.6s;
         overflow: hidden;
     }
-    body:not(.has-track) .player { display: none; }
     .pl-left { flex: 1; gap: 10px; }
     .pl-cover-btn { width: 40px; height: 40px; }
     .pl-cover-expand { display: none; }
@@ -1295,7 +1327,6 @@ body:not(.has-track) #pl-like { visibility: hidden; }
     .np-ctrl-btns .icon-btn.toggle:not(.is-on) { color: var(--sub); }
 
     .toast { bottom: 150px; }
-    body:not(.has-track) .toast { bottom: 90px; }
 }
 
 /* =====================================================================
