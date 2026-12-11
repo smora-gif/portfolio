@@ -474,66 +474,114 @@
 })();
 
 /* =====================================================================
-   7. Indication pour le jury : une flèche montre le bouton qui lance le
-      portfolio, jusqu'au premier titre lancé.
+   7. Indications pour le jury : des flèches montrent où cliquer
+      a. le bouton lecture, qui lance le portfolio (jusqu'au premier titre)
+      b. puis « Tout afficher » sur la carte « Temps forts » du panneau
+         En lecture (jusqu'à la première ouverture de la vue)
    ===================================================================== */
 (function () {
     "use strict";
 
     const body = document.body;
     const mobile = window.matchMedia("(max-width: 820px)");
-    const touch = window.matchMedia("(hover: none)").matches;
+    const verb = window.matchMedia("(hover: none)").matches ? "Appuyez" : "Cliquez";
+    const ARROWS = {
+        down: "M12 3v16m0 0-6.5-6.5M12 19l6.5-6.5",
+        right: "M3 12h16m0 0-6.5-6.5M19 12l-6.5 6.5",
+        up: "M12 21V5m0 0-6.5 6.5M12 5l6.5 6.5"
+    };
 
-    const hint = document.createElement("div");
-    hint.className = "start-hint";
-    hint.setAttribute("aria-hidden", "true");
-    hint.innerHTML =
-        '<span class="sh-label">' + (touch ? "Appuyez" : "Cliquez") + ' ici pour lancer le portfolio</span>' +
-        '<svg class="sh-arrow" viewBox="0 0 24 24" width="34" height="34"><path d="M12 3v16m0 0-6.5-6.5M12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    body.appendChild(hint);
+    // Une étiquette + une flèche, placées en position fixe à côté d'une cible
+    function makeHint(text) {
+        const el = document.createElement("div");
+        el.className = "start-hint";
+        el.setAttribute("aria-hidden", "true");
+        el.innerHTML = '<span class="sh-label">' + text + '</span>' +
+            '<svg class="sh-arrow" viewBox="0 0 24 24" width="34" height="34"><path d="" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        body.appendChild(el);
+        const path = el.querySelector("path");
+        let ring = null;
 
-    let target = null;
-    let done = false;
-    let obs = null;
-
-    function finish() {
-        done = true;
-        hint.classList.remove("on");
-        if (target) target.classList.remove("start-target");
-        if (obs) obs.disconnect();
-        window.removeEventListener("resize", place);
-        setTimeout(function () { hint.remove(); }, 500);
+        return {
+            // dir "down" : au-dessus de la cible, flèche vers le bas ; "up" : en dessous, flèche vers le haut ;
+            // "right" : à gauche, flèche vers la droite
+            show: function (target, dir, ringEl) {
+                if (ring && ring !== ringEl) ring.classList.remove("start-target");
+                ring = ringEl;
+                ring.classList.add("start-target");
+                el.classList.toggle("right", dir === "right");
+                el.classList.toggle("up", dir === "up");
+                path.setAttribute("d", ARROWS[dir]);
+                const r = target.getBoundingClientRect();
+                if (dir === "right") {
+                    el.style.left = (r.left - 10) + "px";
+                    el.style.top = (r.top + r.height / 2) + "px";
+                } else {
+                    const cx = r.left + r.width / 2;
+                    const w = el.offsetWidth;
+                    const left = Math.min(Math.max(cx - w / 2, 12), window.innerWidth - w - 12);
+                    el.style.left = left + "px";
+                    el.style.top = (dir === "up" ? r.bottom + 8 : r.top - 8) + "px";
+                    el.style.setProperty("--ax", (cx - left) + "px");
+                }
+                el.classList.add("on");
+            },
+            hide: function () {
+                el.classList.remove("on");
+                if (ring) ring.classList.remove("start-target");
+            },
+            remove: function () {
+                this.hide();
+                setTimeout(function () { el.remove(); }, 500);
+            }
+        };
     }
 
-    function place() {
-        if (done) return;
-        if (body.classList.contains("has-track")) { finish(); return; }
+    const playHint = makeHint(verb + " ici pour lancer le portfolio");
+    const lyricsHint = makeHint(verb + " ici pour lire toute la section");
+    let playDone = false;
+    let lyricsDone = false;
 
+    const blocked = () => body.classList.contains("booting") || body.classList.contains("intro-open");
+
+    // a. Bouton lecture du lecteur (mini-lecteur sur mobile)
+    function placePlay() {
+        if (playDone) return;
+        if (body.classList.contains("has-track")) { playDone = true; playHint.remove(); return; }
         const t = document.querySelector(mobile.matches ? ".player .mobile-play" : ".player .pl-center .pl-play");
-        if (target && target !== t) target.classList.remove("start-target");
-        target = t;
+        if (!t || blocked() || !t.offsetParent) { playHint.hide(); return; }
+        playHint.show(t, "down", t);
+    }
 
-        const hidden = body.classList.contains("booting") || body.classList.contains("intro-open");
-        if (!t || hidden || !t.offsetParent) {
-            hint.classList.remove("on");
-            if (t) t.classList.remove("start-target");
+    // b. Carte « Temps forts », visible dans le panneau En lecture
+    function placeLyrics() {
+        if (lyricsDone) return;
+        if (typeof state !== "undefined" && state.route === "lyrics") { lyricsDone = true; lyricsHint.remove(); return; }
+        const card = document.getElementById("np-lyrics");
+        const pill = card && card.querySelector(".ly-open");
+        const scroller = document.getElementById("np-scroll");
+        if (!pill || !scroller || !body.classList.contains("has-track") || !body.classList.contains("np-open") || blocked()) {
+            lyricsHint.hide();
             return;
         }
-
-        // la flèche pointe sur le bouton ; l'étiquette reste dans l'écran
-        const r = t.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        const w = hint.offsetWidth;
-        const left = Math.min(Math.max(cx - w / 2, 12), window.innerWidth - w - 12);
-        hint.style.left = left + "px";
-        hint.style.top = (r.top - 8) + "px";
-        hint.style.setProperty("--ax", (cx - left) + "px");
-        t.classList.add("start-target");
-        hint.classList.add("on");
+        const head = card.querySelector("header").getBoundingClientRect();
+        const view = scroller.getBoundingClientRect();
+        const c = card.getBoundingClientRect();
+        // le panneau doit être ouvert et l'en-tête de la carte entièrement à l'écran
+        if (c.width < 100 || head.top < view.top || head.bottom > view.bottom || c.left >= window.innerWidth - 40) {
+            lyricsHint.hide();
+            return;
+        }
+        // sur mobile, en dessous du bouton pour ne pas cacher les commandes de lecture
+        if (mobile.matches || c.left < 300) lyricsHint.show(pill, "up", pill);
+        else lyricsHint.show({ getBoundingClientRect: () => ({ left: c.left, top: head.top, height: head.height }) }, "right", pill);
     }
 
-    obs = new MutationObserver(place);
-    obs.observe(body, { attributes: true, attributeFilter: ["class"] });
-    window.addEventListener("resize", place);
-    place();
+    // Le panneau s'ouvre en transition et défile : on suit la cible image par image tant qu'une flèche reste à montrer
+    function loop() {
+        placePlay();
+        placeLyrics();
+        if (!playDone || !lyricsDone) requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
 })();
