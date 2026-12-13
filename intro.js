@@ -128,7 +128,7 @@
                     '<h2 class="iv-giant small"><span class="iv-line" data-shift="-1">MERCI</span></h2>' +
                     R(200, "Merci de votre écoute ! Les sections, les documents et les détails restent disponibles dans l'album.", "p", "iv-lead") +
                     R(350, '<button class="iv-btn" data-intro-enter>' + icon("play", 20) + "Réécouter l'album</button>" +
-                        '<a class="iv-btn ghost" href="Images/Mon_CV.pdf" target="_blank" rel="noopener">' + icon("download", 18) + "Mon CV</a>", "div", "iv-actions") +
+                        '<a class="iv-btn ghost" href="Images/Mon_CV.pdf?v=20261213b" target="_blank" rel="noopener">' + icon("download", 18) + "Mon CV</a>", "div", "iv-actions") +
                 "</div>" +
             "</div></section>"
         ].join("");

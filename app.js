@@ -156,13 +156,10 @@ const TRACKS = [
         art: "Images/PhotoArtist.jpeg", hero: null, color: "#8d67ab",
         content: `
             <p><strong>Présentation</strong><br>Je m'appelle Sebastian Mora, j'ai 24 ans et je suis actuellement étudiant en BTS SIO option SLAM (Solution Logicielle et application Métiers) au sein de l'école Nexa Digital School.</p>
-            <figure class="sec-photo"><img src="Images/sections/parcours-presentation.jpg" alt="Étudiant qui travaille sur un ordinateur portable" loading="lazy" decoding="async"></figure>
+            <figure class="sec-photo"><img src="Images/sections/parcours-lyon.jpg" alt="Lyon, vue sur la colline de Fourvière" loading="lazy" decoding="async"></figure>
             <p><strong>Mon Parcours &amp; Réorientation</strong><br>Après un Baccalauréat SES (option Mathématiques), j'ai validé deux années d'études en psychologie. Ce premier cursus universitaire m'a permis de développer une grande rigueur, un esprit d'analyse affûté, ainsi qu'une forte sensibilité à la compréhension des besoins utilisateurs (UX) — des qualités qui s'avèrent aujourd'hui être de véritables atouts dans l'informatique.</p>
-            <figure class="sec-photo"><img src="Images/sections/parcours-psychologie.jpg" alt="Rayon de psychologie dans une bibliothèque" loading="lazy" decoding="async"></figure>
             <p>Souhaitant m'orienter vers un domaine plus technique et concret, j'ai choisi de me réorienter avec passion vers le développement d'applications.</p>
-            <figure class="sec-photo"><img src="Images/sections/parcours-code.jpg" alt="Code source affiché sur un écran" loading="lazy" decoding="async"></figure>
-            <p><strong>Mon Projet Professionnel</strong><br>Ce qui m'anime particulièrement dans le développement de solutions logicielles, c'est la résolution de problèmes complexes et le fait de concevoir des outils concrets et fonctionnels. C'est un domaine stimulant dans lequel je me projette pleinement.</p>
-            <figure class="sec-photo"><img src="Images/sections/parcours-projet.jpg" alt="Résolution d'un problème sur un tableau blanc" loading="lazy" decoding="async"></figure>`
+            <p><strong>Mon Projet Professionnel</strong><br>Ce qui m'anime particulièrement dans le développement de solutions logicielles, c'est la résolution de problèmes complexes et le fait de concevoir des outils concrets et fonctionnels. C'est un domaine stimulant dans lequel je me projette pleinement.</p>`
     },
     {
         id: 2, title: "ENTREPRISE", sub: "Alternant chez Everial", duration: "3:44",
@@ -187,9 +184,8 @@ const TRACKS = [
             <p>Historiquement centrée sur l'archivage physique de documents d'entreprises, Everial a opéré une transition majeure vers le digital.</p>
             <figure class="sec-photo"><img src="Images/sections/entreprise-archives.jpg" alt="Boîtes d'archives sur des étagères" loading="lazy" decoding="async"></figure>
             <p><strong>La Chaîne de Dématérialisation :</strong><br>Aujourd'hui, l'entreprise s'appuie sur une chaîne de dématérialisation complète et automatisée, couvrant tout le processus depuis la réception du document physique ou numérique jusqu'à sa livraison finale au client au format digital.</p>
-            <figure class="sec-photo"><img src="Images/sections/entreprise-scanner.jpg" alt="Numérisation de documents avec un scanner" loading="lazy" decoding="async"></figure>
+            <figure class="sec-photo"><img src="Images/sections/entreprise-numerisation.jpg" alt="Opérateur qui numérise des documents sur un scanner de production" loading="lazy" decoding="async"></figure>
             <p><strong>Technologies utilisées :</strong><br>Pour optimiser ces flux, Everial intègre des outils de reconnaissance automatique (LAD/RAD/OCR) capables d'extraire intelligemment les données textuelles, comme les champs d'une facture (montants, dates, fournisseurs).</p>
-            <figure class="sec-photo"><img src="Images/sections/entreprise-factures.jpg" alt="Factures et documents papier à traiter" loading="lazy" decoding="async"></figure>
             <p><strong>Contrôle Qualité :</strong><br>Afin de garantir une fiabilité maximale, une équipe dédiée à la saisie et à la vérification valide et corrige manuellement les champs insérés par les outils automatiques avant l'envoi final.</p>
             <p><strong>Secteur d'activité et Logiciels Propriétaires</strong></p>
             <p>EVERIAL est un acteur majeur de la gestion documentaire, de l'archivage et de la dématérialisation. Éditeur de logiciels (EVERIAL Software), l'entreprise conçoit ses propres solutions métiers "phygitales" :</p>
@@ -200,7 +196,6 @@ const TRACKS = [
             <hr class="divider">
             <p><strong>Mon contexte d'alternance et fonctions exercées</strong></p>
             <p>Dans le cadre de mon parcours en BTS SIO option SLAM, j'exerce les fonctions de Technicien d'exploitation informatique au sein de la direction technique d'Everial. Mon rôle est d'assurer le bon fonctionnement et la continuité des chaînes de dématérialisation et de traitement de données (flux de documents physiques numérisés, e-mails, pièces justificatives).</p>
-            <figure class="sec-photo"><img src="Images/sections/entreprise-supervision.jpg" alt="Écrans de supervision et de suivi" loading="lazy" decoding="async"></figure>
             <p><strong>Mes Missions principales :</strong></p>
             <ul class="bullets missions">
                 <li><strong>Supervision et Exploitation :</strong> Surveillance quotidienne des flux et des traitements documentaires automatisés. Identification immédiate des anomalies ou des blocages dans la chaîne de dématérialisation (rejets de lecture automatique, erreurs d'extraction de données via l'IA, problèmes d'interopérabilité).</li>
@@ -303,11 +298,11 @@ const TRACKS = [
     },
     {
         id: 7, title: "CV", sub: "Mon Curriculum Vitae", duration: "1:45",
-        art: "Images/ImageCV.png", hero: "Images/ImageCV.png", color: "#a8326e",
+        art: "Images/ImageCV.png?v=20261213b", hero: "Images/ImageCV.png?v=20261213b", color: "#a8326e",
         content: `
             <p><strong>Aperçu du document</strong></p>
-            <img class="doc-preview" src="Images/ImageCV.png" alt="Aperçu CV">
-            ${pdfLink("Images/Mon_CV.pdf")}`
+            <img class="doc-preview" src="Images/ImageCV.png?v=20261213b" alt="Aperçu CV">
+            ${pdfLink("Images/Mon_CV.pdf?v=20261213b")}`
     }
 ];
 
@@ -379,7 +374,7 @@ const colorCache = {
     "Images/ImageProjets.png": "hsl(336 62% 30%)",
     "Images/blockchain.png": "hsl(212 37% 35%)",
     "Images/tableau-e5.png": "hsl(343 62% 42%)",
-    "Images/ImageCV.png": "hsl(210 62% 30%)"
+    "Images/ImageCV.png?v=20261213b": "hsl(210 62% 30%)"
 };
 
 function rgbToHsl(r, g, b) {
@@ -667,7 +662,7 @@ function footerHTML() {
     return '<footer class="page-foot">' +
         '<div class="foot-cols">' +
             '<div><h4>Portfolio</h4><a href="#/album" data-route="album">L\'album</a><a href="#/artist" data-route="artist">L\'artiste</a><a href="#/search" data-route="search">Rechercher</a><a href="#/lyrics" data-route="lyrics">Temps forts</a><a href="#" data-intro>Voir l\'outro</a></div>' +
-            '<div><h4>Documents</h4><a href="Images/Mon_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a><a href="Images/MORA Sebastian - Tableau de synthese.pdf" target="_blank" rel="noopener">Tableau de synthèse E5 (PDF)</a></div>' +
+            '<div><h4>Documents</h4><a href="Images/Mon_CV.pdf?v=20261213b" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a><a href="Images/MORA Sebastian - Tableau de synthese.pdf" target="_blank" rel="noopener">Tableau de synthèse E5 (PDF)</a></div>' +
             '<div><h4>Raccourcis</h4><span><kbd>Espace</kbd> Lecture / pause</span><span><kbd>Ctrl</kbd> + <kbd>→</kbd> Suivant</span><span><kbd>/</kbd> Rechercher</span><span><kbd>L</kbd> Liker le titre</span><span><kbd>M</kbd> Couper le son</span></div>' +
         '</div>' +
         '<p class="foot-copy">© ' + ALBUM.year + ' Sebastian Mora — Portfolio BTS SIO SLAM</p>' +
@@ -1201,7 +1196,7 @@ function pageMenuItems(ctx) {
             : { label: state.following ? "Ne plus suivre" : "Suivre", icon: "user", run: toggleFollow },
         { label: "Accéder à l'artiste", icon: "user", run: () => go("artist") },
         "-",
-        { label: "Télécharger le CV (PDF)", icon: "download", href: "Images/Mon_CV.pdf" },
+        { label: "Télécharger le CV (PDF)", icon: "download", href: "Images/Mon_CV.pdf?v=20261213b" },
         { label: "Tableau de synthèse E5 (PDF)", icon: "download", href: "Images/MORA Sebastian - Tableau de synthese.pdf" },
         "-",
         { label: "Copier le lien", icon: "link", run: () => copyLink("#/" + ctx, ctx === "artist" ? ARTIST.name : ALBUM.title) }
@@ -1840,7 +1835,7 @@ function recapHTML() {
                 '<div class="r-card-brand">Récap 2026 · Sebastian Mora</div>' +
             "</div>") +
             ri(400, '<div class="r-actions"><button class="r-btn" data-recap-play>' + icon("play", 18) + "Écouter PORTFOLIO</button>" +
-                '<a class="r-btn ghost" href="Images/Mon_CV.pdf" target="_blank" rel="noopener">' + icon("download", 18) + "Mon CV</a></div>") +
+                '<a class="r-btn ghost" href="Images/Mon_CV.pdf?v=20261213b" target="_blank" rel="noopener">' + icon("download", 18) + "Mon CV</a></div>") +
         "</section>"
     ];
     return '<div class="recap-frame" id="recap-frame">' +
