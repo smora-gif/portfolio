@@ -156,9 +156,13 @@ const TRACKS = [
         art: "Images/PhotoArtist.jpeg", hero: null, color: "#8d67ab",
         content: `
             <p><strong>Présentation</strong><br>Je m'appelle Sebastian Mora, j'ai 24 ans et je suis actuellement étudiant en BTS SIO option SLAM (Solution Logicielle et application Métiers) au sein de l'école Nexa Digital School.</p>
+            <figure class="sec-photo"><img src="Images/sections/parcours-presentation.jpg" alt="Étudiant qui travaille sur un ordinateur portable" loading="lazy" decoding="async"></figure>
             <p><strong>Mon Parcours &amp; Réorientation</strong><br>Après un Baccalauréat SES (option Mathématiques), j'ai validé deux années d'études en psychologie. Ce premier cursus universitaire m'a permis de développer une grande rigueur, un esprit d'analyse affûté, ainsi qu'une forte sensibilité à la compréhension des besoins utilisateurs (UX) — des qualités qui s'avèrent aujourd'hui être de véritables atouts dans l'informatique.</p>
+            <figure class="sec-photo"><img src="Images/sections/parcours-psychologie.jpg" alt="Rayon de psychologie dans une bibliothèque" loading="lazy" decoding="async"></figure>
             <p>Souhaitant m'orienter vers un domaine plus technique et concret, j'ai choisi de me réorienter avec passion vers le développement d'applications.</p>
-            <p><strong>Mon Projet Professionnel</strong><br>Ce qui m'anime particulièrement dans le développement de solutions logicielles, c'est la résolution de problèmes complexes et le fait de concevoir des outils concrets et fonctionnels. C'est un domaine stimulant dans lequel je me projette pleinement.</p>`
+            <figure class="sec-photo"><img src="Images/sections/parcours-code.jpg" alt="Code source affiché sur un écran" loading="lazy" decoding="async"></figure>
+            <p><strong>Mon Projet Professionnel</strong><br>Ce qui m'anime particulièrement dans le développement de solutions logicielles, c'est la résolution de problèmes complexes et le fait de concevoir des outils concrets et fonctionnels. C'est un domaine stimulant dans lequel je me projette pleinement.</p>
+            <figure class="sec-photo"><img src="Images/sections/parcours-projet.jpg" alt="Résolution d'un problème sur un tableau blanc" loading="lazy" decoding="async"></figure>`
     },
     {
         id: 2, title: "ENTREPRISE", sub: "Alternant chez Everial", duration: "3:44",
@@ -181,8 +185,11 @@ const TRACKS = [
             <hr class="divider">
             <p><strong>Historique et Évolution de la structure</strong></p>
             <p>Historiquement centrée sur l'archivage physique de documents d'entreprises, Everial a opéré une transition majeure vers le digital.</p>
+            <figure class="sec-photo"><img src="Images/sections/entreprise-archives.jpg" alt="Boîtes d'archives sur des étagères" loading="lazy" decoding="async"></figure>
             <p><strong>La Chaîne de Dématérialisation :</strong><br>Aujourd'hui, l'entreprise s'appuie sur une chaîne de dématérialisation complète et automatisée, couvrant tout le processus depuis la réception du document physique ou numérique jusqu'à sa livraison finale au client au format digital.</p>
+            <figure class="sec-photo"><img src="Images/sections/entreprise-scanner.jpg" alt="Numérisation de documents avec un scanner" loading="lazy" decoding="async"></figure>
             <p><strong>Technologies utilisées :</strong><br>Pour optimiser ces flux, Everial intègre des outils de reconnaissance automatique (LAD/RAD/OCR) capables d'extraire intelligemment les données textuelles, comme les champs d'une facture (montants, dates, fournisseurs).</p>
+            <figure class="sec-photo"><img src="Images/sections/entreprise-factures.jpg" alt="Factures et documents papier à traiter" loading="lazy" decoding="async"></figure>
             <p><strong>Contrôle Qualité :</strong><br>Afin de garantir une fiabilité maximale, une équipe dédiée à la saisie et à la vérification valide et corrige manuellement les champs insérés par les outils automatiques avant l'envoi final.</p>
             <p><strong>Secteur d'activité et Logiciels Propriétaires</strong></p>
             <p>EVERIAL est un acteur majeur de la gestion documentaire, de l'archivage et de la dématérialisation. Éditeur de logiciels (EVERIAL Software), l'entreprise conçoit ses propres solutions métiers "phygitales" :</p>
@@ -193,6 +200,7 @@ const TRACKS = [
             <hr class="divider">
             <p><strong>Mon contexte d'alternance et fonctions exercées</strong></p>
             <p>Dans le cadre de mon parcours en BTS SIO option SLAM, j'exerce les fonctions de Technicien d'exploitation informatique au sein de la direction technique d'Everial. Mon rôle est d'assurer le bon fonctionnement et la continuité des chaînes de dématérialisation et de traitement de données (flux de documents physiques numérisés, e-mails, pièces justificatives).</p>
+            <figure class="sec-photo"><img src="Images/sections/entreprise-supervision.jpg" alt="Écrans de supervision et de suivi" loading="lazy" decoding="async"></figure>
             <p><strong>Mes Missions principales :</strong></p>
             <ul class="bullets missions">
                 <li><strong>Supervision et Exploitation :</strong> Surveillance quotidienne des flux et des traitements documentaires automatisés. Identification immédiate des anomalies ou des blocages dans la chaîne de dématérialisation (rejets de lecture automatique, erreurs d'extraction de données via l'IA, problèmes d'interopérabilité).</li>
@@ -263,6 +271,7 @@ const TRACKS = [
             <article class="veille">
                 <span class="veille-tag">Sujet N°1</span>
                 <h4>Le casse crypto de 2026 : 6,3 milliards volés à Binance</h4>
+                <figure class="sec-photo"><img src="Images/sections/veille-bitcoin.jpg" alt="Bitcoin devant un graphique de cours" loading="lazy" decoding="async"></figure>
                 <p>Le 29 octobre 2026, des pirates que le FBI relie à la Corée du Nord ont vidé les portefeuilles de Binance sur onze blockchains : 6,3 milliards de dollars dérobés, le plus gros vol financier de l'histoire. L'attaque n'a pas exploité une faille de la blockchain : des ingénieurs avaient installé un logiciel de programmation infecté, puis un cadre a téléchargé un faux exercice technique envoyé dans le cadre d'une offre d'emploi fictive.</p>
                 <p><strong>Pourquoi c'est important :</strong> la cible, ce sont les développeurs et leur poste de travail. En tant qu'étudiant qui passe lui-même des tests techniques, je me sens directement concerné : vérifier la provenance de chaque outil et de chaque dépendance, ne jamais exécuter du code reçu d'un inconnu et limiter les droits de chacun (principe du moindre privilège) deviennent des réflexes indispensables. L'environnement du développeur est devenu une porte d'entrée à part entière.</p>
                 ${extLink("https://www.financialexpress.com/opinion/the-great-crypto-heist-of-2026/4406915/")}
@@ -270,6 +279,7 @@ const TRACKS = [
             <article class="veille">
                 <span class="veille-tag">Sujet N°2</span>
                 <h4>Patch Tuesday de décembre 2026 : 1 329 failles corrigées par Microsoft</h4>
+                <figure class="sec-photo"><img src="Images/sections/veille-securite.jpg" alt="Cadenas sur un clavier d'ordinateur" loading="lazy" decoding="async"></figure>
                 <p>En un seul mois, Microsoft a corrigé 1 329 vulnérabilités, dont deux déjà exploitées par des attaquants (dans Azure API Management et Exchange Server) et une faille critique de .NET Framework, notée 9,8 sur 10, qui permet d'exécuter du code à distance sur un serveur IIS avec une seule requête HTTP. Sur l'année 2026, le total atteint 6 861 failles, soit plus de 439 % de plus qu'en 2025.</p>
                 <p><strong>Pourquoi c'est important :</strong> la maintenance et les mises à jour font partie de mon quotidien en alternance. Avec un tel volume, on ne peut pas tout corriger d'un coup : il faut prioriser (d'abord les failles exploitées et les plus critiques), tester, puis déployer sans interrompre le service. L'article montre aussi le risque de dépendre d'un seul éditeur pour des services essentiels, et que l'IA, qui a aidé à découvrir la faille de .NET, accélère la découverte des vulnérabilités.</p>
                 ${extLink("https://cyberscoop.com/microsoft-december-2026-patch-tuesday-1329-vulnerabilities/")}
@@ -277,6 +287,7 @@ const TRACKS = [
             <article class="veille">
                 <span class="veille-tag">Sujet N°3</span>
                 <h4>Anthropic entre en bourse : la plus grosse IPO de l'histoire</h4>
+                <figure class="sec-photo"><img src="Images/sections/veille-bourse.jpg" alt="Graphique boursier sur un écran" loading="lazy" decoding="async"></figure>
                 <p>Le 19 novembre 2026, Anthropic, l'éditeur de l'IA Claude, a fait ses débuts au Nasdaq : l'action, fixée à 83 dollars, a ouvert à 111,50 dollars. L'opération a levé environ 81,3 milliards de dollars, plus que SpaceX en juin, pour une valorisation proche de 1 500 milliards. Les documents publiés montrent 33,2 milliards de dollars de chiffre d'affaires sur neuf mois, mais aussi près de 900 milliards d'engagements, surtout en puissance de calcul.</p>
                 <p><strong>Pourquoi c'est important :</strong> après des années d'expérimentation, les géants de l'IA entrent dans une logique de marché dictée par Wall Street. Les assistants que les développeurs utilisent chaque jour appartiennent désormais à des entreprises cotées, sous la pression de la rentabilité : prix, conditions d'utilisation et choix techniques vont évoluer, et les entreprises devront l'anticiper dans leurs budgets et leur gouvernance de l'IA.</p>
                 ${extLink("https://www.foxbusiness.com/markets/anthropic-begins-trading-nasdaq-record-breaking-ipo")}
@@ -368,7 +379,7 @@ const colorCache = {
     "Images/ImageProjets.png": "hsl(336 62% 30%)",
     "Images/blockchain.png": "hsl(212 37% 35%)",
     "Images/tableau-e5.png": "hsl(343 62% 42%)",
-    "Images/ImageCV.png": "hsl(179 36% 42%)"
+    "Images/ImageCV.png": "hsl(210 62% 30%)"
 };
 
 function rgbToHsl(r, g, b) {

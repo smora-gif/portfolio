@@ -930,6 +930,40 @@ body.is-playing .np-hero-img > img { animation-play-state: running; }
 .veille-tag { color: var(--green); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; }
 .veille h4 { color: var(--text); font-size: 16px; line-height: 1.35; margin: 4px 0 10px; }
 
+/* Photos entre les paragraphes (PARCOURS, ENTREPRISE, VEILLE TECHNO — Unsplash) */
+.sec-photo {
+    margin: 4px 0 18px;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+.sec-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    cursor: zoom-in;
+    transition: filter 0.4s;
+}
+.sec-photo:hover img { filter: brightness(1.08) saturate(1.1); }
+.ly-full .sec-photo { aspect-ratio: 21 / 9; margin: 10px 0 28px; border-radius: 14px; }
+.veille .sec-photo { margin-bottom: 14px; }
+/* la photo se resserre en entrant dans l'écran, au rythme du défilement */
+@supports (animation-timeline: view()) {
+    .sec-photo img {
+        animation: secPhotoIn linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+    }
+    @keyframes secPhotoIn {
+        from { transform: scale(1.22); opacity: 0.35; }
+        to { transform: scale(1); opacity: 1; }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sec-photo img { animation: none; }
+}
+
 /* Projets (accordéon) */
 .projects-container { display: flex; flex-direction: column; gap: 10px; }
 .project-block { background: rgba(255, 255, 255, 0.05); border-radius: var(--radius); overflow: hidden; transition: background 0.2s; }
@@ -1436,6 +1470,7 @@ body.is-playing .pl-cover-btn { box-shadow: 0 0 calc(var(--beat) * 18px) rgba(21
 #np-lyrics-lines .ly-mini .btn-green, #np-lyrics-lines .ly-mini .project-video,
 #np-lyrics-lines .ly-mini .project-links, #np-lyrics-lines .ly-mini .project-gallery { display: none; }
 #np-lyrics-lines .ly-mini .doc-preview { max-height: 150px; width: auto; }
+#np-lyrics-lines .ly-mini .sec-photo { display: none; }
 
 /* ---------- Bannière Récap ---------- */
 .recap-banner {
