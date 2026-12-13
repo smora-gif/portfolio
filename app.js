@@ -212,8 +212,18 @@ const TRACKS = [
         id: 4, title: "PROJETS", sub: "Expostar, StockSync Pro, projets d'école (Kuzco, Kahoot, Tier List, GSB, BrickFinder) et Everial", duration: "3:33",
         art: "Images/ImageProjets.png", hero: "Images/ImageProjets.png", color: "#2d7a4a", explicit: true,
         content:
-            '<p><strong>Projets réalisés à l\'École (BTS SIO SLAM) et en personnel</strong><br>Les principaux projets ont leur vidéo de démonstration — et Expostar se teste en direct :</p>' +
+            '<p><strong>Projets réalisés en entreprise (Everial), à l\'École (BTS SIO SLAM) et en personnel</strong><br>Les principaux projets ont leur vidéo de démonstration — et Expostar se teste en direct :</p>' +
             '<div class="projects-container">' +
+            project("EVICODA (Migration vers une nouvelle version)",
+                "<strong>Contexte :</strong> projet réalisé en alternance chez Everial, du 17/11/2025 au 31/12/2025.<br>" +
+                "<strong>Description :</strong> prise en charge de la migration applicative vers une nouvelle version de la solution d'automatisation, dans le cadre de la maintenance évolutive et corrective.<br>" +
+                "<strong>Réalisation :</strong> sécurisation du processus par des stratégies de sauvegarde (backup) et optimisation du traitement des arguments en ligne de commande (CLI), pour personnaliser et automatiser les scénarios de déploiement de chaque client.",
+                []) +
+            project("XBOUND (Écran de vidéocodage et recherche dans le référentiel)",
+                "<strong>Contexte :</strong> Xbound est notre deuxième chaîne de dématérialisation chez Everial. Projet réalisé du 06/04/2026 au 11/05/2026.<br>" +
+                "<strong>Description :</strong> conception et développement d'un nouvel écran de recherche dynamique, connecté au référentiel, destiné à l'équipe de saisie.<br>" +
+                "<strong>Objectif :</strong> fiabiliser la saisie des factures par l'équipe métier, qui vérifie et corrige les données extraites des documents.",
+                []) +
             project("EXPOSTAR (Planificateur d'expositions en 3D)",
                 "<strong>Description :</strong> Application web qui permet de dessiner une salle d'exposition (dimensions, forme, murs, sol), d'y placer des œuvres depuis un catalogue, puis de la parcourir en 3D à hauteur des yeux ou en visite guidée automatique.<br>" +
                 "<strong>Fonctionnalités :</strong> vue 3D et vue en plan, catalogue d'objets personnalisable, création d'un plan à partir d'un document ou d'un modèle 3D, sauvegarde des plans et exports (PDF, CSV, image).<br>" +
@@ -250,9 +260,6 @@ const TRACKS = [
                 "<strong>Technique :</strong> Node.js, Express 5, Multer (upload), Zod (validation), MongoDB / Mongoose, import des modèles depuis l'API Rebrickable.<br>" +
                 "<strong>Compétences clés :</strong> conception d'une API REST, appels à des API externes, gestion des erreurs HTTP.",
                 []) +
-            project("EVERIAL (Migration &amp; Écrans Xbound)", "",
-                [{ src: "Images/everial1.png", alt: "Everial 1", cap: "Montée d'une nouvelle version d'application" },
-                 { src: "Images/everial2.png", alt: "Everial 2", cap: "Écran pour l'équipe de saisie" }]) +
             project("STOCKSYNC PRO (Application web progressive)",
                 "<strong>Description :</strong> PWA de gestion de stocks, d'entrepôts et de factures, installable sur ordinateur ou mobile et utilisable hors connexion. Tableau de bord avec alertes de stock bas, inventaire par catégorie, scanner de codes-barres (entrées et sorties), factures payées, en attente ou échues, rapports graphiques et journal d'audit.<br>" +
                 "<strong>Technique :</strong> HTML, CSS et JavaScript sans framework, Service Worker pour le mode hors ligne, données stockées dans le navigateur, mots de passe hachés (PBKDF2 via Web Crypto), Chart.js, ExcelJS et html5-qrcode.",

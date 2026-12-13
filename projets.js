@@ -9,6 +9,10 @@
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const PROJECTS = [
+        { name: "Evicoda", tag: "Everial · Alternance", stack: "Migration vers une nouvelle version", desc: "Montée de version sécurisée par des sauvegardes, avec un déploiement automatisé pour chaque client.",
+          img: null, face: "evicoda", logo: "Images/projets/evicoda.svg", glow: "#0780bc", font: "archivo" },
+        { name: "Xbound", tag: "Everial · Alternance", stack: "Notre deuxième chaîne de dématérialisation", desc: "Nouvel écran de vidéocodage : recherche dynamique dans le référentiel pour l'équipe de saisie.",
+          img: null, face: "xbound", glow: "#475569", font: "anton metal" },
         { name: "Expostar", tag: "Projet perso · 3D", stack: "Planificateur d'expositions en 3D", desc: "Dessiner une salle, y placer des œuvres, puis la parcourir en 3D ou en visite guidée.",
           img: "Images/projets/expostar.jpg", pos: "65% 50%", video: "Videos/expostar.mp4", live: "https://expo-star.vercel.app/", font: "anton metal" },
         { name: "StockSync Pro", tag: "PWA · Hors ligne", stack: "Gestion de stocks et de factures", desc: "Inventaire, scanner de codes-barres, factures et rapports, même sans connexion.",
@@ -34,9 +38,11 @@
     function carouselHTML() {
         const cards = PROJECTS.map((p, i) =>
             '<div class="pc-card" data-i="' + i + '" role="button" tabindex="-1" aria-label="' + p.name + '">' +
-                '<div class="pc-glow"' + (p.img ? ' style="background-image:url(' + p.img + ')"' : ' style="background:#c2410c"') + '></div>' +
-                '<div class="pc-face' + (p.img ? '' : ' brick') + '">' +
-                    (p.img ? '<img src="' + p.img + '" style="object-position:' + p.pos + '" alt="" draggable="false">' : '<pre>' + BRICK + '</pre>') +
+                '<div class="pc-glow"' + (p.img ? ' style="background-image:url(' + p.img + ')"' : ' style="background:' + (p.glow || '#c2410c') + '"') + '></div>' +
+                '<div class="pc-face' + (p.img ? '' : ' ' + (p.face || 'brick')) + '">' +
+                    (p.img ? '<img src="' + p.img + '" style="object-position:' + p.pos + '" alt="" draggable="false">'
+                        : p.logo ? '<img class="pc-logo" src="' + p.logo + '" alt="" draggable="false">'
+                        : p.face ? '' : '<pre>' + BRICK + '</pre>') +
                     '<span class="pc-tag">' + p.tag + '</span>' +
                     '<span class="pc-num">' + pad(i + 1) + ' / ' + pad(N) + '</span>' +
                     '<div class="pc-title f-' + p.font.split(" ")[0] + (p.font.indexOf("metal") > -1 ? ' metal' : '') + '">' +

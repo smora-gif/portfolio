@@ -54,6 +54,19 @@
 .pc-face.brick { background: radial-gradient(ellipse at 70% 10%, #c2410c 0%, #2a1206 55%, #0c0705 100%); }
 .pc-face.brick pre { position: absolute; left: 22px; top: 60px; margin: 0; z-index: 1; font-family: ui-monospace, Consolas, monospace; font-size: calc(var(--cw) * .027); line-height: 1.6; color: #ffd9b8; }
 .pc-face.brick pre b { color: #fff; font-weight: 600; }
+/* Projets d'entreprise (Everial) : icône Evicoda, et Xbound en texte seul */
+.pc-face.evicoda { background: radial-gradient(ellipse at 50% 15%, #0f6d9c 0%, #073049 52%, #03121c 100%); }
+.pc-face img.pc-logo {
+    inset: auto; left: 50%; top: 42%; width: calc(var(--ch) * .42); height: auto; object-fit: contain;
+    transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 22px 60px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .12);
+}
+.pc-face.xbound {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(148, 163, 184, .38) 0%, transparent 62%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 28px),
+        linear-gradient(180deg, #1e293b 0%, #0b1120 100%);
+}
+.pc-face.xbound .pc-title { top: 50%; bottom: auto; transform: translateY(-50%); text-align: center; font-size: calc(var(--cw) * .22); letter-spacing: .04em; }
 
 /* Bouton lecture sur la carte centrale */
 .pc-play {
