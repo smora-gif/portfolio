@@ -96,7 +96,8 @@ const SKILLS = [
     { name: "C#", logo: "csharp/csharp-original", level: 2, cat: "Programmation", used: ["Kahoot"] },
     { name: "JavaScript", logo: "javascript/javascript-original", level: 2, cat: "Web", used: ["Kuzco", "Tier List"] },
     { name: "HTML / CSS", logo: "html5/html5-original", level: 3, cat: "Web", used: ["Kuzco", "Tier List", "Portfolio"] },
-    { name: "MySQL", logo: "mysql/mysql-original", level: 2, cat: "Bases de données", used: [] },
+    { name: "MySQL", logo: "mysql/mysql-original", level: 2, cat: "Bases de données", used: ["GSB Ordonnances"] },
+    { name: "MongoDB", logo: "mongodb/mongodb-original", level: 2, cat: "Bases de données", used: ["GSB AppliFrais"] },
     { name: "C++", logo: "cplusplus/cplusplus-original", level: 1, cat: "Programmation", used: [] },
     { name: "Git", logo: "git/git-original", level: 2, cat: "Outils", used: ["Projets d'école"] },
     { name: "Linux", logo: "linux/linux-original", level: 2, cat: "Système", used: ["Everial"] },
@@ -1747,7 +1748,7 @@ function recapHTML() {
         { t: "TIER LIST", s: "Drag & Drop · Flexbox", img: "Images/TierList.png" },
         { t: "EVERIAL", s: "Migration & écrans Xbound", img: "Images/entreprise.png" }
     ];
-    const stack = ["C#", "HTML", "CSS", "C++", "MySQL", "Git", "VS Code", "Linux", "N8N"];
+    const stack = ["C#", "HTML", "CSS", "C++", "MySQL", "MongoDB", "Git", "VS Code", "Linux", "N8N"];
     const slides = [
         // 1. Intro
         '<section class="rs" style="--g:linear-gradient(160deg,#ff4ecd,#7a2bf5 55%,#1e1e8f)">' +
