@@ -105,22 +105,6 @@ const SKILLS = [
 ];
 const SKILL_LEVELS = ["", "Notions", "Intermédiaire", "À l'aise"];
 
-const BTS_BLOCKS = [
-    { t: "Gérer le patrimoine informatique", p: "Supervision quotidienne des flux et des chaînes de dématérialisation chez Everial." },
-    { t: "Répondre aux incidents et aux demandes", p: "Analyse d'incidents, debugging et maintenance corrective du code d'exploitation (Everial)." },
-    { t: "Développer la présence en ligne", p: "Ce portfolio, et des projets web comme Kuzco et la Tier List." },
-    { t: "Travailler en mode projet", p: "Projets d'école (Kahoot, Tier List) : organisation, versionnage avec Git, livrables." },
-    { t: "Mettre à disposition un service informatique", p: "Montée de version d'une application et écrans Xbound pour l'équipe de saisie (Everial)." },
-    { t: "Organiser son développement professionnel", p: "Veille technologique régulière, alternance et ce portfolio." }
-];
-
-const SOFT_SKILLS = [
-    { t: "Analyse & rigueur", p: "Deux ans de psychologie : méthode, esprit critique, sens du détail." },
-    { t: "Compréhension de l'utilisateur", p: "Écouter le besoin réel avant de coder : un vrai atout pour l'UX." },
-    { t: "Résolution de problèmes", p: "Diagnostiquer un incident, isoler la cause, corriger durablement." },
-    { t: "Adaptabilité", p: "Une réorientation choisie vers le développement, menée avec motivation." }
-];
-
 function skillsContent() {
     const logo = (s) => s.logo
         ? '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/' + s.logo + '.svg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'sk-mono\',textContent:\'' + s.name.charAt(0) + '\'}))">'
@@ -138,16 +122,7 @@ function skillsContent() {
                 '<span class="sk-main"><span class="sk-name">' + s.name + '</span><span class="sk-cat">' + s.cat + "</span>" + used(s) + "</span>" +
                 '<span class="sk-level">' + eq(s.level) + '<em>' + SKILL_LEVELS[s.level] + "</em></span>" +
             "</li>"
-        ).join("") + "</ol>" +
-        '<hr class="divider">' +
-        '<p class="sk-lead"><strong>Compétences du BTS SIO</strong><br><span class="muted small">Les six blocs du référentiel, et où je les ai mis en pratique.</span></p>' +
-        '<div class="sk-blocks">' + BTS_BLOCKS.map((b, i) =>
-            '<div class="sk-block" style="--i:' + i + '"><span class="sk-bnum">' + String(i + 1).padStart(2, "0") + "</span>" +
-            "<strong>" + b.t + "</strong><p>" + b.p + "</p></div>"
-        ).join("") + "</div>" +
-        '<hr class="divider">' +
-        '<p class="sk-lead"><strong>Featuring Psychologie</strong><br><span class="muted small">Ce que mes études de psychologie apportent à mon travail de développeur.</span></p>' +
-        '<div class="sk-soft">' + SOFT_SKILLS.map((s) => '<div class="sk-softcard"><strong>' + s.t + "</strong><p>" + s.p + "</p></div>").join("") + "</div>";
+        ).join("") + "</ol>";
 }
 
 const TRACKS = [
@@ -184,7 +159,7 @@ const TRACKS = [
             <p>Historiquement centrée sur l'archivage physique de documents d'entreprises, Everial a opéré une transition majeure vers le digital.</p>
             <figure class="sec-photo"><img src="Images/sections/entreprise-archives.jpg" alt="Boîtes d'archives sur des étagères" loading="lazy" decoding="async"></figure>
             <p><strong>La Chaîne de Dématérialisation :</strong><br>Aujourd'hui, l'entreprise s'appuie sur une chaîne de dématérialisation complète et automatisée, couvrant tout le processus depuis la réception du document physique ou numérique jusqu'à sa livraison finale au client au format digital.</p>
-            <figure class="sec-photo"><img src="Images/sections/entreprise-numerisation.jpg" alt="Opérateur qui numérise des documents sur un scanner de production" loading="lazy" decoding="async"></figure>
+            <figure class="sec-photo"><img src="Images/sections/entreprise-imprimante.jpg" alt="Imprimante multifonction avec scanner de documents" loading="lazy" decoding="async"></figure>
             <p><strong>Technologies utilisées :</strong><br>Pour optimiser ces flux, Everial intègre des outils de reconnaissance automatique (LAD/RAD/OCR) capables d'extraire intelligemment les données textuelles, comme les champs d'une facture (montants, dates, fournisseurs).</p>
             <p><strong>Contrôle Qualité :</strong><br>Afin de garantir une fiabilité maximale, une équipe dédiée à la saisie et à la vérification valide et corrige manuellement les champs insérés par les outils automatiques avant l'envoi final.</p>
             <p><strong>Secteur d'activité et Logiciels Propriétaires</strong></p>

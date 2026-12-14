@@ -1716,22 +1716,6 @@ body.is-playing .sk-eq i { animation: skBounce 0.9s ease-in-out infinite alterna
 @keyframes skBounce { to { transform: scaleY(0.55); } }
 .sk-eq i { transform-origin: bottom; }
 
-.sk-blocks { display: grid; gap: 8px; margin-bottom: 6px; }
-.sk-block {
-    position: relative;
-    padding: 12px 14px 12px 50px; border-radius: 8px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-    animation: rise 0.5s var(--ease) backwards; animation-delay: calc(var(--i) * 50ms);
-}
-.sk-bnum { position: absolute; left: 14px; top: 12px; font-family: "Anton", "Impact", sans-serif; font-size: 22px; line-height: 1; color: var(--green); }
-.sk-block strong { display: block; font-size: 14px; line-height: 1.3; }
-.sk-block p { margin: 4px 0 0 !important; font-size: 13px; line-height: 1.45; }
-
-.sk-soft { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.sk-softcard { padding: 12px; border-radius: 8px; background: color-mix(in srgb, var(--np-color, #8d67ab) 35%, rgba(255, 255, 255, 0.04)); }
-.sk-softcard strong { display: block; font-size: 13px; line-height: 1.3; }
-.sk-softcard p { margin: 4px 0 0 !important; font-size: 12px; line-height: 1.4; }
-@media (max-width: 380px) { .sk-soft { grid-template-columns: 1fr; } }
 
 /* ---------- Projets : vidéo de démo et liens ---------- */
 .project-badge {
